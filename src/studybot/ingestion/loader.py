@@ -68,7 +68,18 @@ def load_pdf(
         raise CorruptPdfError(f"cannot parse {p.name}: {e}") from e
 
     if reader.is_encrypted:
-        raise EncryptedPdfError(f"{p.name} is encrypted")
+        # Common case: downloaded PDFs carry the security flag with an empty
+        # password. Try the empty password before giving up — only refuse if
+        # the file is genuinely password-protected.
+        try:
+            decrypted = reader.decrypt("")
+        except Exception:  # noqa: BLE001 — any decrypt error means we can't read it
+            decrypted = 0
+        if not decrypted:
+            raise EncryptedPdfError(
+                f"{p.name} is encrypted with a non-empty password; remove the password "
+                "(e.g. `qpdf --decrypt --password=… in.pdf out.pdf`) and re-ingest."
+            )
 
     n_pages = len(reader.pages)
     if n_pages > max_pages:

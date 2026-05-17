@@ -54,3 +54,15 @@ pdfs:
     level: tronc_commun
     branch: anglais
     type: lesson
+  - file: 1bac/arabe/lesson/1bac-arabe-lesson-hal-tamyiz.pdf
+    level: 1bac
+    branch: arabe
+    type: lesson
+  - file: 1bac/arabe/lesson/1bac-arabe-lesson-khitab-ichhari.docx
+    level: 1bac
+    branch: arabe
+    type: lesson
+  - file: 1bac/arabe/lesson/1bac-arabe-lesson-khitab-sahafi.docx
+    level: 1bac
+    branch: arabe
+    type: lesson

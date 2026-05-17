@@ -155,6 +155,20 @@ def test_load_pdf_rejects_encrypted(tmp_path: Path) -> None:
         load_pdf(p)
 
 
+def test_load_pdf_accepts_empty_password_encryption(tmp_path: Path) -> None:
+    """Downloaded PDFs often carry the security flag but no password.
+    These should ingest, not get rejected."""
+    p = tmp_path / "enc-empty.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(width=72, height=72)
+    writer.encrypt(user_password="", owner_password="owner")  # pragma: allowlist secret
+    with p.open("wb") as f:
+        writer.write(f)
+    docs = load_pdf(p)
+    assert len(docs) == 1
+    assert docs[0].source == "enc-empty.pdf"
+
+
 def test_load_pdf_rejects_corrupt(tmp_path: Path) -> None:
     p = tmp_path / "corrupt.pdf"
     p.write_bytes(b"%PDF-1.4\nthis is garbage, not a real pdf\n%%EOF")

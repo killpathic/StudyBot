@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     # (free-tier DeepSeek hosting); override to https://api.deepseek.com/v1 for
     # direct DeepSeek, or any other OpenAI-compatible host.
     deepseek_base_url: str = "https://integrate.api.nvidia.com/v1"
-    deepseek_model: str = "deepseek-ai/deepseek-r1"
+    deepseek_model: str = "deepseek-ai/deepseek-v4-flash"
     # The "openai" adapter is also OpenAI-SDK-compatible. Default points at
     # OpenRouter so the same client speaks to any of its hosted models. Set
     # OPENAI_BASE_URL="" (or unset) and use OPENAI_MODEL=gpt-4o-mini for direct

@@ -1,8 +1,4 @@
-"""FastAPI app entrypoint.
-
-`/health` is the only public route in Phase 1. Retrieval and `/ask` arrive
-in later phases.
-"""
+"""FastAPI app entrypoint."""
 
 from __future__ import annotations
 
@@ -12,6 +8,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from studybot.api.ask import build_app_state
+from studybot.api.ask import router as ask_router
 from studybot.config import Settings, get_settings
 
 
@@ -35,10 +33,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger = logging.getLogger("studybot")
     _log_startup_banner(settings, logger)
     app.state.settings = settings
+    build_app_state(settings, app.state)
     yield
 
 
-app = FastAPI(title="StudyBot", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="StudyBot", version="0.2.0", lifespan=lifespan)
+app.include_router(ask_router)
 
 
 @app.get("/health")

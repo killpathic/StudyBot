@@ -1,0 +1,19 @@
+# CODEOWNERS — auto-requests review from the maintainer.
+# Order matters: later patterns override earlier ones.
+
+# Default owner for everything
+* @killpathic
+
+# CI and governance
+/.github/                       @killpathic
+/SECURITY.md                    @killpathic
+/CODE_OF_CONDUCT.md             @killpathic
+/CHECKLIST.md                   @killpathic
+/README.md                      @killpathic
+/CONTRIBUTING.md                @killpathic
+
+# Config schema (drives the whole app)
+/src/studybot/config.py         @killpathic
+
+# Scope guard (security-relevant — refusal behavior)
+/src/studybot/routing/          @killpathic

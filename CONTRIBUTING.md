@@ -1,0 +1,119 @@
+# Contributing to StudyBot
+
+Thanks for helping. This is a school MLOps project — small, opinionated, and
+strict about quality. Read this before opening a PR.
+
+## TL;DR
+
+1. Pick an open issue (or open one).
+2. Branch from `main`: `<type>/<short-name>` (e.g. `feat/ingestion-loader`).
+3. Code. Add tests for new logic.
+4. Run `pre-commit run --all-files` and `pytest -q` — both must pass.
+5. Open a PR against `main`. Fill in the template. CI must be green.
+6. Maintainer (`@killpathic`) reviews and merges.
+
+You cannot push directly to `main`. This applies to the maintainer too.
+
+## Setup
+
+```bash
+git clone https://github.com/killpathic/StudyBot.git
+cd StudyBot
+./scripts/setup.sh        # venv, deps, pre-commit hooks, docker build
+cp .env.example .env      # fill in DEEPSEEK_API_KEY and/or OPENAI_API_KEY
+```
+
+The setup script defaults to `python3.11`. Override with
+`PYTHON=/path/to/python3.11 ./scripts/setup.sh` if your interpreter lives
+elsewhere.
+
+## Branching model
+
+- `main` is protected. PRs only. 1 approval required. CI must be green.
+- Feature branches: `<type>/<short-description>`.
+- Allowed types: `feat`, `fix`, `chore`, `refactor`, `docs`, `test`, `ci`,
+  `perf`, `build`.
+- Keep branches short-lived. Rebase on `main` before requesting review.
+
+## Commits
+
+[Conventional Commits](https://www.conventionalcommits.org/) only.
+
+```
+<type>(<scope>): <subject>
+
+<body — why, not what>
+```
+
+- Subject under 72 chars, imperative mood, no trailing period.
+- One logical change per commit. Squash on merge.
+- Reference an issue (`Fixes #12`) or a CHECKLIST phase when relevant.
+
+## Before opening a PR
+
+```bash
+pre-commit run --all-files
+pytest -q
+```
+
+Both must pass locally. CI runs the same checks plus `bandit` and secret
+scanning.
+
+## Adding a dependency
+
+Add to `requirements.txt` (pinned with `==`) **in a separate commit** and
+include in the PR description:
+
+- **Why**: what does this unlock?
+- **Size**: install size on disk.
+- **License**: MIT / Apache-2.0 / etc.
+- **Last release**: most recent upstream release date.
+
+This keeps dependency review cheap and reversible.
+
+## Running the app
+
+```bash
+docker compose up         # serves on :8000
+curl http://localhost:8000/health
+```
+
+## Data + DVC
+
+The corpus and ChromaDB index are tracked by DVC (Phase 3.5+), not by git.
+
+```bash
+dvc repro ingest          # rebuild the index
+dvc push                  # push to the local DVC remote (./dvc-storage)
+```
+
+## Tests
+
+- `pytest -q` runs the full suite.
+- New logic needs a test. New endpoints need an integration test.
+- Out-of-scope refusal is a core feature — test it.
+
+## What goes in a PR
+
+- A focused change. If you find yourself describing two things, split the PR.
+- Updated tests.
+- Updated docs if behavior or API changed.
+- A linked CHECKLIST item (most work maps to a phase).
+- No changes to `PROGRESS.md` or `CLAUDE.md` — those are maintainer-private
+  and gitignored. CI rejects PRs that touch them.
+
+## Reviewer rules
+
+- Maintainer (`@killpathic`) approves all merges.
+- CODEOWNERS auto-requests review on sensitive paths (CI, config, scope
+  guard, security docs).
+- Reviewer asks: does this match the CHECKLIST item? Are tests honest?
+  Any secrets leaked? Any new deps justified?
+
+## Security
+
+See `SECURITY.md`. Report vulnerabilities privately — not in issues.
+
+## Code of conduct
+
+See `CODE_OF_CONDUCT.md`. Be kind. We're learning.

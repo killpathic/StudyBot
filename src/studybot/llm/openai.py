@@ -21,6 +21,8 @@ class OpenAIClient:
         self._api_key = api_key
         self._base_url = base_url
         self._client = None
+        # Populated by complete(); read by the route handler for metrics/logs.
+        self.last_usage: dict[str, int] = {}
 
     def _get_client(self):  # type: ignore[no-untyped-def]
         if self._client is None:
@@ -48,4 +50,10 @@ class OpenAIClient:
         except Exception as e:  # noqa: BLE001 — wrap all SDK errors
             raise LLMError(f"OpenAI call failed: {e}") from e
         choice = resp.choices[0]
+        usage = getattr(resp, "usage", None)
+        self.last_usage = {
+            "prompt_tokens": int(getattr(usage, "prompt_tokens", 0) or 0),
+            "completion_tokens": int(getattr(usage, "completion_tokens", 0) or 0),
+            "total_tokens": int(getattr(usage, "total_tokens", 0) or 0),
+        }
         return (choice.message.content or "").strip()

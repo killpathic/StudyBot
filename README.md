@@ -89,7 +89,7 @@ curl http://localhost:8000/health
 3. Code. Tests required for new logic.
 4. Before pushing: `pre-commit run --all-files` and `pytest -q` must pass.
 5. Open a PR against `main`. Fill in the template. CI must be green.
-6. Wait for review from the maintainer (Walid).
+6. Wait for review from a maintainer (`@killpathic` or `@yassinefartassi`).
 
 **You cannot push directly to `main`. All changes go through PRs.** This applies
 to the maintainer too — it's a guarantee, not a courtesy.
@@ -122,7 +122,7 @@ studybot/
 - **Required CI checks**: ruff, bandit, pytest, secret scan.
 - **CODEOWNERS** auto-requests review for sensitive paths (CI, security, configs).
 - **Issue + PR templates** to keep discussions structured.
-- **Maintainer**: @walid (final say on architecture, merges, releases).
+- **Maintainers**: `@killpathic` and `@yassinefartassi` (joint authority on architecture, merges, releases).
 
 ## License
 

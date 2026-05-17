@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/pdfs
       hash: md5
-      md5: 8bdc38a3d309a3bc02c45c995d204378.dir
-      size: 8008751
+      md5: 77404be2ecfc8a5bad880ca3a9559e8f.dir
+      size: 7143658
       nfiles: 13
     - path: pyproject.toml
       hash: md5
@@ -23,8 +23,8 @@ stages:
       isexec: true
     - path: src/studybot/config.py
       hash: md5
-      md5: a7b3c85e61588c9c89e3361caed5bf2b
-      size: 3340
+      md5: 4dce6e37c6e78231bfd3219f8451adca
+      size: 4103
     - path: src/studybot/ingestion
       hash: md5
       md5: c5c7bd38c3020b778a508f3e43aabc4f.dir
@@ -37,6 +37,6 @@ stages:
     outs:
     - path: data/chroma
       hash: md5
-      md5: a23283745f79630e6482ff9a6b9bc4dd.dir
-      size: 2118372
+      md5: f1b68ce6f6bee4788725563304b9b257.dir
+      size: 2110180
       nfiles: 5

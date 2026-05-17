@@ -55,7 +55,11 @@ class ChromaStore:
 
     def collection(self, level: str, branch: str) -> _Collection:
         name = collection_name(level, branch)
-        return self._get_client().get_or_create_collection(name=name)
+        # cosine distance ∈ [0, 2]; similarity = 1 - distance is well-defined.
+        return self._get_client().get_or_create_collection(
+            name=name,
+            metadata={"hnsw:space": "cosine"},
+        )
 
     def existing_ids(self, level: str, branch: str, ids: list[str]) -> set[str]:
         if not ids:
@@ -78,3 +82,24 @@ class ChromaStore:
 
     def count(self, level: str, branch: str) -> int:
         return self.collection(level, branch).count()
+
+    def query(
+        self,
+        level: str,
+        branch: str,
+        *,
+        query_embeddings: list[list[float]],
+        k: int,
+    ) -> dict:
+        """Run a nearest-neighbour query. Returns chroma's raw dict.
+
+        The raw shape is:
+            {ids: [[...]], documents: [[...]], metadatas: [[...]], distances: [[...]]}
+        with one inner list per query embedding.
+        """
+        col = self.collection(level, branch)
+        return col.query(
+            query_embeddings=query_embeddings,
+            n_results=k,
+            include=["documents", "metadatas", "distances"],
+        )

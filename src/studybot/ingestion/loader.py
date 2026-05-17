@@ -39,8 +39,14 @@ def load_pdf(
     *,
     max_mb: int = 50,
     max_pages: int = 500,
+    source_name: str | None = None,
 ) -> list[Document]:
     """Read a PDF and return one Document per page.
+
+    `source_name` overrides the value stored in `Document.source` — useful
+    when the on-disk file is a cached conversion (e.g. `<sha256>.pdf`) but
+    citations should display the original filename (e.g. `lesson.docx`).
+    Defaults to `path.name`.
 
     Raises a subclass of IngestionError for every rejection case so callers
     can pattern-match without scraping messages.
@@ -50,6 +56,7 @@ def load_pdf(
         raise NotAPdfError(f"not a .pdf file: {p.name}")
     if not p.is_file():
         raise NotAPdfError(f"file does not exist: {p}")
+    display_name = source_name or p.name
 
     size_mb = p.stat().st_size / (1024 * 1024)
     if size_mb > max_mb:
@@ -73,5 +80,5 @@ def load_pdf(
             text = page.extract_text() or ""
         except Exception as e:  # noqa: BLE001 — pypdf raises ad-hoc errors per page
             raise CorruptPdfError(f"cannot extract page {i} of {p.name}: {e}") from e
-        docs.append(Document(text=text, page=i, source=p.name))
+        docs.append(Document(text=text, page=i, source=display_name))
     return docs

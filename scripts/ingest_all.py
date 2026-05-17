@@ -20,9 +20,16 @@ sys.path.insert(0, str(ROOT / "src"))
 import yaml  # noqa: E402
 
 from studybot.config import get_settings  # noqa: E402
+from studybot.ingestion.converters import (  # noqa: E402
+    ConversionError,
+    UnsupportedFormatError,
+    ensure_pdf,
+)
 from studybot.ingestion.loader import IngestionError  # noqa: E402
 from studybot.ingestion.pipeline import ingest_pdf  # noqa: E402
 from studybot.mlops.tracking import log_ingest_run  # noqa: E402
+
+CACHE_DIR = ROOT / ".studybot-local" / "converted"
 
 DEFAULT_MANIFEST = ROOT / "data" / "pdfs" / "manifest.yaml"
 PDF_ROOT = ROOT / "data" / "pdfs"
@@ -73,11 +80,22 @@ def main(argv: list[str] | None = None) -> int:
 
     ingested: list[dict] = []
     for entry in entries:
-        pdf_path = PDF_ROOT / entry["file"]
+        input_path = PDF_ROOT / entry["file"]
         level = entry["level"]
         branch = entry["branch"]
         doc_type = entry["type"]
-        logger.info("ingesting %s → level=%s branch=%s type=%s", pdf_path, level, branch, doc_type)
+        logger.info(
+            "ingesting %s → level=%s branch=%s type=%s", input_path, level, branch, doc_type
+        )
+        try:
+            pdf_path, display_name = ensure_pdf(input_path, cache_dir=CACHE_DIR)
+        except (ConversionError, UnsupportedFormatError) as e:
+            logger.error("conversion failed for %s: %s", input_path.name, e)
+            print(
+                json.dumps({"error": type(e).__name__, "file": entry["file"], "message": str(e)}),
+                file=sys.stderr,
+            )
+            return 2
         try:
             result = ingest_pdf(
                 pdf_path,
@@ -85,9 +103,10 @@ def main(argv: list[str] | None = None) -> int:
                 branch=branch,
                 settings=settings,
                 doc_type=doc_type,
+                source_name=display_name,
             )
         except IngestionError as e:
-            logger.error("rejected %s: %s", pdf_path.name, e)
+            logger.error("rejected %s: %s", input_path.name, e)
             print(
                 json.dumps({"error": type(e).__name__, "file": entry["file"], "message": str(e)}),
                 file=sys.stderr,
@@ -97,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.no_mlflow:
             run_id = log_ingest_run(
                 tracking_uri=settings.mlflow_tracking_uri,
-                pdf_path=pdf_path,
+                pdf_path=input_path,
                 level=level,
                 branch=branch,
                 chunk_size=settings.chunk_size,

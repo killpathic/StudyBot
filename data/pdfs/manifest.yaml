@@ -5,7 +5,9 @@
 # — they live under DVC.
 #
 # CONVENTIONAL LAYOUT (paths are relative to `data/pdfs/`):
-#   data/pdfs/<level>/<branch>/<type>/<file>.pdf
+#   data/pdfs/<level>/<branch>/<type>/<file>.{pdf,docx}
+# .docx files are auto-converted to PDF at ingest time (LibreOffice
+# required). Citations still display the original filename.
 #
 #   level   ∈ tronc_commun | 1bac | 2bac
 #   branch  ∈ sm | pc | svt | lettres | economie

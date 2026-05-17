@@ -37,6 +37,7 @@ def ingest_pdf(
     embedder: Embedder | None = None,
     store: ChromaStore | None = None,
     doc_type: str = "lesson",
+    source_name: str | None = None,
 ) -> IngestResult:
     """Run the full pipeline. Returns a structured result; raises on rejection.
 
@@ -48,7 +49,12 @@ def ingest_pdf(
     embedder = embedder or Embedder(settings.embedding_model)
     store = store or ChromaStore(settings.chroma_dir)
 
-    docs = load_pdf(path, max_mb=settings.max_pdf_mb, max_pages=settings.max_pdf_pages)
+    docs = load_pdf(
+        path,
+        max_mb=settings.max_pdf_mb,
+        max_pages=settings.max_pdf_pages,
+        source_name=source_name,
+    )
     chunks = chunk_documents(
         docs,
         level=level,
@@ -61,7 +67,7 @@ def ingest_pdf(
 
     if not chunks:
         return IngestResult(
-            source=Path(path).name,
+            source=source_name or Path(path).name,
             level=level,
             branch=branch,
             pages_processed=len(docs),
@@ -80,7 +86,7 @@ def ingest_pdf(
         store.upsert(level, branch, new_chunks)
 
     return IngestResult(
-        source=Path(path).name,
+        source=source_name or Path(path).name,
         level=level,
         branch=branch,
         pages_processed=len(docs),

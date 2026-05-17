@@ -36,6 +36,19 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr | None = None
     default_llm: LlmName = "deepseek"
 
+    # DeepSeek API is OpenAI-compatible. Default endpoint is NVIDIA NIM
+    # (free-tier DeepSeek hosting); override to https://api.deepseek.com/v1 for
+    # direct DeepSeek, or any other OpenAI-compatible host.
+    deepseek_base_url: str = "https://integrate.api.nvidia.com/v1"
+    deepseek_model: str = "deepseek-ai/deepseek-r1"
+    # The "openai" adapter is also OpenAI-SDK-compatible. Default points at
+    # OpenRouter so the same client speaks to any of its hosted models. Set
+    # OPENAI_BASE_URL="" (or unset) and use OPENAI_MODEL=gpt-4o-mini for direct
+    # OpenAI access. OPENAI_API_KEY holds the OpenRouter key in the default
+    # config.
+    openai_base_url: str = "https://openrouter.ai/api/v1"
+    openai_model: str = "openai/gpt-4o-mini"
+
     # --- Scope guard ---
     scope_guard: ScopeGuardName = "similarity"
     scope_similarity_threshold: float = Field(default=0.35, ge=0.0, le=1.0)

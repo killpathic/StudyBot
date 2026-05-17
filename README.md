@@ -1,128 +1,374 @@
 # StudyBot — RAG Study Assistant for Moroccan Lycée
 
 A retrieval-augmented chatbot that answers student questions strictly from
-uploaded PDF textbooks. Built as a school **MLOps** project.
+uploaded course materials (PDF / DOCX). Built as a school **MLOps** project
+end-to-end: ingestion, retrieval, scope guarding, two swappable LLM
+backends, structured logging, Prometheus metrics, MLflow experiment
+tracking, DVC for corpus + index versioning, and a dormant learned
+scope classifier slot.
 
 ## What it does
 
 - Student picks **level** (Tronc Commun / 1ère Bac / 2ème Bac) and **branch**
-  (Sciences Maths, PC, SVT, Lettres, Économie…).
-- Student uploads or selects PDF course material.
+  (Sciences Maths, PC, SVT, Lettres, Économie, plus the language subjects
+  Arabe / Français / Anglais).
 - Student asks a question in **French or Arabic**.
-- The system retrieves relevant passages and answers using one of two LLM
-  backends — DeepSeek or OpenAI — selected per request.
-- Answers are grounded in the PDFs only. Out-of-scope questions are refused.
+- StudyBot retrieves the top-k chunks from the indexed corpus for that
+  (level, branch) pair, decides whether the question is in scope, and —
+  if it is — calls an LLM (DeepSeek via NVIDIA NIM, or any
+  OpenAI-compatible model via OpenRouter) to produce a grounded answer
+  with citations.
+- Off-scope, off-language, or no-good-context questions are **refused
+  without ever calling the LLM**.
 
 ## What it explicitly is NOT
 
 - Not a general chatbot. Refuses anything not in the indexed corpus.
-- Not multilingual beyond FR/AR. English queries return a polite refusal in FR.
-- Not a tutor that invents examples — every claim must cite a chunk.
+- Not multilingual beyond FR / AR. English queries return a polite
+  redirect in French.
+- Not a tutor that invents examples — every claim must come from a
+  retrieved chunk, and the citation panel shows exactly which page.
 
-## MLOps positioning
-
-This is **MLOps for a RAG system**, not classical model-training MLOps. The
-"model" under management is the **retrieval+answering pipeline**, treated as a
-versioned, evaluated, monitored artifact:
-
-- **Versioning**: corpus, chunks, embeddings, and config versioned with DVC + git.
-- **Experiment tracking**: MLflow logs every ingestion and eval run.
-- **Evaluation**: labeled CSV of `(question, expected_source_page)` drives recall@k.
-- **Monitoring**: structured JSON logs, Prometheus metrics, drift log.
-- **Retraining trigger**: documented rule (recall@5 < 0.7 OR drift_rate > 20%/week).
-- **Trained-model hook**: a learned scope classifier is fully scaffolded but
-  dormant. Activation requires only labels + one command. See `CHECKLIST.md` Phase 7.
+---
 
 ## Architecture
 
 ```
-┌──────────────┐   ┌──────────────┐   ┌─────────────────┐
-│  Web UI      │──▶│  FastAPI     │──▶│  Router         │
-│              │   │  /ask /upload│   │  + Scope guard  │
-└──────────────┘   └──────────────┘   └────────┬────────┘
-                                               │
-                            ┌──────────────────┴────┐
-                            ▼                       ▼
-                   ┌─────────────────┐    ┌──────────────────┐
-                   │  Retriever      │    │  LLM adapter     │
-                   │  ChromaDB       │    │  DeepSeek/OpenAI │
-                   │  + multilingual │    │  (swappable)     │
-                   │    embeddings   │    └──────────────────┘
-                   └────────┬────────┘
-                            ▼
-                   ┌─────────────────┐
-                   │  PDF ingestion  │
-                   │  pypdf + chunk  │
-                   └─────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│                              Browser / curl                              │
+│              POST /ask {query, level, branch, model}                     │
+└────────────────────────────────┬─────────────────────────────────────────┘
+                                 │
+                                 ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│                       FastAPI app  (src/studybot/main.py)                │
+│  ┌────────────────────────────────────────────────────────────────────┐  │
+│  │             /ask handler  (src/studybot/api/ask.py)                │  │
+│  │                                                                    │  │
+│  │   1. detect_language(query)  ──► fr | ar | other                   │  │
+│  │      └─ "other" → French redirect, NO LLM call ▶▶▶ refusal log     │  │
+│  │                                                                    │  │
+│  │   2. retriever.retrieve(query, level, branch, k)                   │  │
+│  │            │                                                       │  │
+│  │            ▼                                                       │  │
+│  │      ┌─────────────────────┐    ┌──────────────────────────────┐   │  │
+│  │      │  Embedder           │    │  ChromaStore                 │   │  │
+│  │      │  sentence-          │    │  PersistentClient            │   │  │
+│  │      │  transformers       ├───►│  collection per (level,branch)│  │  │
+│  │      │  (MiniLM, FR+AR)    │    │  cosine space                 │  │  │
+│  │      └─────────────────────┘    └───────────────┬──────────────┘   │  │
+│  │                                                 │                  │  │
+│  │   3. scope_guard.is_in_scope(query, chunks)  ◄──┘                  │  │
+│  │      ├─ similarity strategy (ACTIVE)                               │  │
+│  │      │     max(score) < threshold  →  in_scope=False               │  │
+│  │      └─ classifier strategy (DORMANT, Phase 7 slot)                │  │
+│  │            no model.pkl → NotTrainedError → HTTP 503               │  │
+│  │                                                                    │  │
+│  │      in_scope=False  →  refusal text (FR/AR), NO LLM call ▶▶▶ drift│  │
+│  │                                                                    │  │
+│  │   4. llm.complete(system_prompt + chunks + question)               │  │
+│  │            ├─ DeepSeekClient  ► NVIDIA NIM   (deepseek-v4-flash)   │  │
+│  │            └─ OpenAIClient    ► OpenRouter   (openai/gpt-4o-mini)  │  │
+│  │                                                                    │  │
+│  │   5. citations = unique (source, page) from retrieved chunks       │  │
+│  │      (NEVER parsed from LLM output — anti-hallucination)           │  │
+│  └────────────────────────────────────────────────────────────────────┘  │
+│                                                                          │
+│   /metrics  ─► Prometheus  (requests, latency, refusals, tokens)         │
+│   /health   ─► liveness                                                  │
+│   /docs     ─► OpenAPI                                                   │
+└──────────────────────────────────────────────────────────────────────────┘
+
+                ▲  every request emits:                  ▲
+                │   • JSON line ►  data/logs/requests.jsonl
+                │   • drift line ► data/logs/drift.jsonl  (if refused)
+                │   • Prometheus counter / histogram updates
+                │
+┌───────────────┴──────────────────────────────────────────────────────────┐
+│  OFFLINE PIPELINES  (DVC-managed)                                        │
+│                                                                          │
+│  data/pdfs/<level>/<branch>/<type>/*.{pdf,docx}                          │
+│           │                                                              │
+│           ▼   scripts/ingest_all.py  (reads data/pdfs/manifest.yaml)     │
+│   ┌──────────────────────────────────────────────────────┐               │
+│   │ ensure_pdf()                                          │              │
+│   │   .pdf → passthrough                                  │              │
+│   │   .docx → LibreOffice headless → cached pdf          │               │
+│   ├──────────────────────────────────────────────────────┤               │
+│   │ load_pdf  →  chunk_documents  →  embed  →  upsert    │               │
+│   │ (pypdf)      (token-window,       (MiniLM)  (chroma) │               │
+│   │              FR+AR langdetect,                       │               │
+│   │              SHA-256 chunk ids)                      │               │
+│   └──────────────────────────┬───────────────────────────┘               │
+│                              ▼                                           │
+│              data/chroma/  (per-(level, branch) collections)             │
+│                              │                                           │
+│                              ▼                                           │
+│  MLflow run  ─►  ./mlruns                                                │
+│    experiment "studybot-ingestion"                                       │
+│      params: pdf_sha256, chunk_size, embedding_model, level, branch      │
+│      metrics: pages_processed, chunks_total, chunks_new, duration        │
+│      tags: git.sha, studybot.idempotent                                  │
+│                                                                          │
+│  scripts/evaluate.py  reads data/eval/eval_set.csv                       │
+│    metrics: recall@1, recall@5, MRR                                      │
+│    MLflow experiment "studybot-eval"                                     │
+│                                                                          │
+│  scripts/train_scope_classifier.py  (Phase 7, dormant)                   │
+│    reads data/labels/scope_classifier.csv                                │
+│    refuses to train with <50 rows                                        │
+│    outputs: models/scope_classifier/model.pkl + metadata.json            │
+│    MLflow experiment "studybot-scope-classifier"                         │
+└──────────────────────────────────────────────────────────────────────────┘
 ```
+
+### Three decisions worth knowing
+
+1. **Cosine similarity, not L2.** Chroma collections are created with
+   `hnsw:space=cosine` so a similarity threshold in `[0, 1]` is meaningful.
+2. **Citations come from retrieved chunks, never the LLM output.** The LLM
+   is *instructed* to cite, but the API returns a `citations` array
+   derived from each chunk's metadata. Hallucinated citation strings have
+   nowhere to land.
+3. **Scope guard is a strategy slot.** `SimilarityThresholdGuard` is the
+   default. `ClassifierGuard` (Phase 7) is fully wired but ships dormant:
+   no labels → no model → `NotTrainedError` at the first `/ask` call →
+   HTTP 503 with an actionable message.
+
+---
 
 ## Stack
 
-Python 3.11 · FastAPI · ChromaDB · sentence-transformers
-(`paraphrase-multilingual-MiniLM-L12-v2`) · pypdf · langdetect · MLflow · DVC ·
-scikit-learn · Docker · pytest · ruff · bandit · GitHub Actions.
+- **Python 3.11**, FastAPI, ChromaDB,
+  `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`,
+  pypdf, langdetect, pydantic-settings, PyYAML
+- **MLflow** (local file backend), **DVC** (local remote), scikit-learn (dormant)
+- pytest + httpx, Docker + docker-compose
+- Pre-commit: ruff, ruff-format, bandit, detect-secrets, end-of-file fixer
+- GitHub Actions for CI
+- LibreOffice (host-side) for optional `.docx → .pdf` conversion at ingest
 
 **CPU-only. No GPU. No Colab.**
+
+---
+
+## Repository structure
+
+Every file the repo ships, with its role:
+
+```
+StudyBot/
+├── README.md                       this file
+├── CHECKLIST.md                    build phases + acceptance criteria (single source of truth)
+├── PROMPTS.md                      Claude Code prompts maintainer uses
+├── CONTRIBUTING.md                 branching, PR process, conventional commits, DVC docs
+├── SECURITY.md                     vulnerability reporting policy
+├── CODE_OF_CONDUCT.md              Contributor Covenant 2.1 (linked)
+├── CLAUDE.md.template              public standing-rules template for Claude Code
+│
+├── Dockerfile                      multi-stage, python:3.11-slim, non-root user
+├── docker-compose.yml              mounts ./data + ./mlruns; reads .env
+├── .dockerignore                   excludes git, tests, mlruns, private files
+├── .env.example                    every env var with safe defaults; no secrets
+├── pyproject.toml                  ruff (line 100, py311) + pytest config
+├── requirements.txt                pinned == versions
+│
+├── .gitignore                      excludes maintainer-private files, .env, DVC caches, etc.
+├── .pre-commit-config.yaml         ruff + bandit + detect-secrets + EOF / whitespace
+├── .secrets.baseline               detect-secrets known-clean baseline
+│
+├── .github/
+│   ├── CODEOWNERS                  auto-review requests on sensitive paths
+│   ├── dependabot.yml              monthly grouped github-actions + docker; pip routine bumps OFF
+│   ├── pull_request_template.md    PR checklist (tests, ruff/bandit, CHECKLIST link, no secrets)
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   ├── feature_request.md
+│   │   └── task.md                 references a CHECKLIST phase
+│   └── workflows/
+│       ├── ci.yml                  lint / test / security jobs on PR + main
+│       └── required-files.yml      rejects PRs that touch maintainer-private files
+│
+├── .dvc/                           dvc init output (config + dvcignore)
+├── .dvcignore
+├── dvc.yaml                        single `ingest` stage (deps + outs declared)
+├── dvc.lock                        recomputed by `dvc repro`; locks input hashes
+│
+├── docs/
+│   └── retraining.md               trigger rule: recall@5<0.7 OR drift_rate>20%/week
+│
+├── data/                           DVC-tracked, mostly gitignored
+│   ├── pdfs/
+│   │   └── manifest.yaml           source of truth: file ↔ (level, branch, type)
+│   │       (the actual *.pdf / *.docx files live under DVC, not git)
+│   ├── eval/
+│   │   └── eval_set.csv            (question, level, branch, expected_source, expected_page)
+│   ├── labels/
+│   │   └── scope_classifier.csv    5 example rows; schema demonstration only
+│   └── logs/                       runtime-only — requests.jsonl + drift.jsonl
+│
+├── models/
+│   └── scope_classifier/
+│       ├── README.md               15-minute activation playbook for Phase 7
+│       ├── model.pkl               (gitignored) appears only after training
+│       └── metadata.json           (committable) provenance + training metrics
+│
+├── dvc-storage/                    local DVC remote (gitignored)
+│
+├── scripts/
+│   ├── setup.sh                    one-shot contributor bootstrap (venv, deps, hooks, docker build)
+│   ├── ingest.py                   CLI: ingest one PDF — `python scripts/ingest.py <pdf> --level=...`
+│   ├── ingest_all.py               bulk ingest from manifest; `cmd` of the DVC ingest stage
+│   ├── generate_eval_set.py        bootstrap data/eval/eval_set.csv from corpus chunks
+│   ├── evaluate.py                 retrieval eval harness; recall@k + MRR + MLflow run
+│   └── train_scope_classifier.py   Phase-7 trainer; refuses to train if <50 labeled rows
+│
+├── src/studybot/                   the package
+│   ├── __init__.py
+│   ├── main.py                     FastAPI app, lifespan, /health, /metrics, GET /
+│   ├── config.py                   pydantic-settings; SecretStr API keys; validators
+│   │
+│   ├── ingestion/                  PDF/DOCX → chunks → vectors → Chroma
+│   │   ├── document.py             Document + Chunk dataclasses
+│   │   ├── converters.py           ensure_pdf() — passthrough + docx→pdf via LibreOffice
+│   │   ├── loader.py               load_pdf() — validate, decrypt-if-empty-password, extract
+│   │   ├── chunker.py              token-window chunker with overlap + langdetect
+│   │   ├── embedder.py             lazy SentenceTransformer wrapper
+│   │   ├── store.py                ChromaStore — collection per (level, branch), cosine space
+│   │   └── pipeline.py             end-to-end ingest_pdf() orchestrator + IngestResult
+│   │
+│   ├── retrieval/
+│   │   ├── types.py                RetrievedChunk(id, text, score, metadata)
+│   │   └── retriever.py            Retriever.retrieve(query, level, branch, k)
+│   │
+│   ├── routing/                    scope guard strategies + i18n refusal messages
+│   │   ├── scope_guard_base.py     ScopeVerdict + ScopeGuard Protocol + NotTrainedError
+│   │   ├── scope_guard_similarity.py    ACTIVE — max(score) ≥ threshold
+│   │   ├── scope_guard_classifier.py    DORMANT — Phase 7 prediction path
+│   │   ├── scope_guard_factory.py       reads SCOPE_GUARD env → returns the right impl
+│   │   ├── lang.py                 detect_language() → fr | ar | other
+│   │   ├── messages_fr.py          refusal strings (low_similarity, off_topic, lang_redirect, …)
+│   │   └── messages_ar.py          Arabic counterparts
+│   │
+│   ├── llm/                        OpenAI-SDK-compatible adapters
+│   │   ├── base.py                 ChatMessage + LLMClient Protocol + LLMError
+│   │   ├── openai.py               OpenAIClient (defaults to OpenRouter)
+│   │   ├── deepseek.py             DeepSeekClient (defaults to NVIDIA NIM)
+│   │   ├── factory.py              get_client(name, settings)
+│   │   └── prompts.py              FR + AR system prompts; format_user_turn(query, chunks)
+│   │
+│   ├── api/                        HTTP surface
+│   │   ├── schemas.py              AskRequest / AskResponse / Citation / ScopeVerdictOut
+│   │   └── ask.py                  POST /ask handler — the deterministic pipeline
+│   │
+│   ├── monitoring/                 observability
+│   │   ├── logging_setup.py        stdout + requests.jsonl + drift.jsonl handlers
+│   │   ├── request_log.py          log_request / log_drift helpers
+│   │   └── metrics.py              Prometheus counters + latency histogram
+│   │
+│   ├── mlops/
+│   │   └── tracking.py             MLflow wrapper for ingestion runs (file backend)
+│   │
+│   └── web/
+│       └── static/
+│           ├── index.html          single-page UI (Tailwind via CDN, RTL for Arabic)
+│           └── app.js              fetch /ask, render answer + citations + scope badge
+│
+└── tests/                          85+ tests; LLM + Chroma + LibreOffice all mocked
+    ├── conftest.py                 autouse env fixture so Settings() loads in CI
+    ├── test_api.py                 /health, settings load, secret masking
+    ├── test_ingestion.py           loader / chunker / pipeline / store (incl. encrypted PDFs)
+    ├── test_ingest_all.py          manifest validation in bulk CLI
+    ├── test_converters.py          docx→pdf dispatch + cache + libreoffice errors
+    ├── test_retrieval.py           cosine distance ↔ similarity, happy path
+    ├── test_scope_guard_similarity.py    FR / AR in-scope, off-topic, threshold
+    ├── test_scope_guard_classifier.py    Protocol contract, dormant + activated paths
+    ├── test_train_scope_classifier.py    <50-row gate, ≥50-row writes artifacts
+    ├── test_lang.py                fr / ar / other
+    ├── test_prompts.py             system prompt language, citation instruction
+    ├── test_llm_factory.py         backend routing, missing-key error
+    ├── test_ask_api.py             /ask end-to-end with mocked LLMs
+    ├── test_metrics_and_logs.py    /metrics endpoint, request + drift logs
+    ├── test_evaluate.py            recall / MRR math on fixtures
+    ├── test_mlops_tracking.py      MLflow ingestion runs persist params + metrics
+    └── test_web_ui.py              GET /, form controls present, /static/app.js reachable
+```
+
+---
 
 ## Quick start
 
 ```bash
-# clone + setup (one command)
-git clone https://github.com/<owner>/studybot.git
-cd studybot
-./scripts/setup.sh           # installs deps, pre-commit hooks, builds Docker
-
-# run
-cp .env.example .env         # fill in DEEPSEEK_API_KEY and/or OPENAI_API_KEY
-docker compose up
-
-# verify
+git clone https://github.com/killpathic/StudyBot.git
+cd StudyBot
+./scripts/setup.sh                  # venv, deps, pre-commit hooks, docker build
+cp .env.example .env                # then fill in DEEPSEEK_API_KEY and/or OPENAI_API_KEY
+docker compose up                   # serves on :8000
 curl http://localhost:8000/health
 ```
 
+Open http://localhost:8000 — pick level / branch / model, ask a question
+in French or Arabic.
+
+### Running without Docker (faster on the maintainer's laptop)
+
+```bash
+PYTHONPATH=src python -m uvicorn studybot.main:app --host 127.0.0.1 --port 8000
+```
+
+### Adding documents
+
+1. Drop `.pdf` or `.docx` files under `data/pdfs/<level>/<branch>/<type>/`.
+2. List each in `data/pdfs/manifest.yaml`.
+3. `dvc repro ingest` — rebuilds the Chroma index.
+4. `dvc push` — replicates to the local DVC remote.
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full DVC workflow.
+
+---
+
+## MLOps surfaces
+
+| Surface | URL / file |
+|---|---|
+| Web UI | http://localhost:8000/ |
+| OpenAPI / Swagger | http://localhost:8000/docs |
+| Health | http://localhost:8000/health |
+| **Prometheus metrics** | http://localhost:8000/metrics |
+| **Structured request log** | `data/logs/requests.jsonl` |
+| **Drift log** (out-of-scope) | `data/logs/drift.jsonl` |
+| **MLflow UI** | `mlflow ui --backend-store-uri ./mlruns` → http://localhost:5000 |
+| **Eval harness** | `python scripts/evaluate.py --k 5 --threshold 0.7` |
+| **DVC pipeline** | `dvc dag`, `dvc status`, `dvc repro ingest` |
+| **Retraining trigger** | [`docs/retraining.md`](./docs/retraining.md) |
+
+---
+
 ## Contributing
 
-**Please read `CONTRIBUTING.md` before opening a PR.** Short version:
+**Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before opening a PR.**
+Short version:
 
 1. Pick or open an issue.
-2. Create a branch: `git checkout -b feat/<short-name>`.
-3. Code. Tests required for new logic.
+2. Branch from `main`: `git checkout -b <type>/<short-name>`.
+3. Code. Add tests for new logic.
 4. Before pushing: `pre-commit run --all-files` and `pytest -q` must pass.
 5. Open a PR against `main`. Fill in the template. CI must be green.
 6. Wait for review from a maintainer (`@killpathic` or `@yassinefartassi`).
 
-**You cannot push directly to `main`. All changes go through PRs.** This applies
-to the maintainer too — it's a guarantee, not a courtesy.
-
-## Repo structure (high level)
-
-```
-studybot/
-├── README.md                  # this file (public)
-├── CONTRIBUTING.md            # how to contribute (public)
-├── CHECKLIST.md               # build phases + acceptance criteria (public)
-├── PROMPTS.md                 # Claude Code prompts for the maintainer (public)
-├── SECURITY.md                # security policy (public)
-├── CODE_OF_CONDUCT.md         # behavior expectations (public)
-├── CODEOWNERS                 # who reviews what (public)
-├── .github/
-│   ├── workflows/ci.yml
-│   ├── ISSUE_TEMPLATE/
-│   └── pull_request_template.md
-├── src/studybot/
-├── tests/
-├── scripts/
-├── data/                      # gitignored, DVC-tracked
-└── models/                    # mostly gitignored
-```
+You cannot push directly to `main`. This applies to the maintainers too —
+all changes land via PR.
 
 ## Authority & moderation
 
-- **`main` is protected**. No direct pushes. PRs only. Required review.
-- **Required CI checks**: ruff, bandit, pytest, secret scan.
-- **CODEOWNERS** auto-requests review for sensitive paths (CI, security, configs).
-- **Issue + PR templates** to keep discussions structured.
-- **Maintainers**: `@killpathic` and `@yassinefartassi` (joint authority on architecture, merges, releases).
+- **`main`** is the only long-lived branch. PRs only.
+- **Required CI checks**: `lint`, `test`, `security`, `forbid maintainer-private files`.
+- **CODEOWNERS** auto-requests review for `.github/`, `SECURITY.md`,
+  `CHECKLIST.md`, `README.md`, `src/studybot/config.py`, and
+  `src/studybot/routing/`.
+- **Issue + PR templates** keep discussions structured.
+- **Maintainers**: `@killpathic` and `@yassinefartassi` (joint authority
+  on architecture, merges, releases).
 
 ## License
 

@@ -1,4 +1,12 @@
 version: 2
+
+# Routine version bumps for Python deps are DISABLED on purpose.
+# Why: this is a school MLOps project; the stack is pinned in CHECKLIST.md.
+#   Weekly bumps cascade into majors (chromadb, mlflow, openai) before the
+#   features that depend on them exist. We do dep bumps deliberately at the
+#   end of each phase, with the eval suite as the regression gate.
+# Security-only updates are still active via the repo-level
+# `dependabot-security-updates` setting (enabled).
 updates:
   - package-ecosystem: pip
     directory: "/"
@@ -6,38 +14,30 @@ updates:
       interval: weekly
       day: monday
       time: "06:00"
-    open-pull-requests-limit: 5
-    groups:
-      python-deps:
-        patterns: ["*"]
+    open-pull-requests-limit: 0   # routine bumps off; security PRs still flow
     labels: ["dependencies", "python"]
-    commit-message:
-      prefix: "build(deps)"
-      include: scope
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 2
     groups:
       gh-actions:
         patterns: ["*"]
     labels: ["dependencies", "ci"]
     commit-message:
       prefix: "build(ci)"
-      include: scope
 
   - package-ecosystem: docker
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-    open-pull-requests-limit: 3
+      interval: monthly
+    open-pull-requests-limit: 1
     labels: ["dependencies", "docker"]
     commit-message:
       prefix: "build(docker)"
-      include: scope
+    ignore:
+      # Pin Python major.minor — bumping changes the runtime stack.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

@@ -180,9 +180,27 @@ def test_chunker_windows_with_overlap() -> None:
     assert all(c.metadata["level"] == "2bac" for c in chunks)
     assert all(c.metadata["branch"] == "svt" for c in chunks)
     assert all(c.metadata["page"] == 1 for c in chunks)
+    # Default type when not provided
+    assert all(c.metadata["type"] == "lesson" for c in chunks)
     # Deterministic ids
     ids = [c.id for c in chunks]
     assert len(ids) == len(set(ids))
+
+
+def test_chunker_propagates_doc_type() -> None:
+    text = " ".join(f"w{i}" for i in range(15))
+    docs = [Document(text=text, page=1, source="x.pdf")]
+    chunks = chunk_documents(
+        docs,
+        level="2bac",
+        branch="svt",
+        chunk_size=8,
+        overlap=2,
+        tokenizer=FakeTokenizer(),
+        doc_type="exam",
+    )
+    assert chunks
+    assert all(c.metadata["type"] == "exam" for c in chunks)
 
 
 def test_chunker_skips_empty_pages() -> None:

@@ -30,6 +30,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--level", required=True, help="e.g. tronc_commun, 1bac, 2bac")
     parser.add_argument("--branch", required=True, help="e.g. sm, pc, svt, lettres, economie")
     parser.add_argument(
+        "--type",
+        dest="doc_type",
+        default="lesson",
+        choices=["lesson", "exam", "exercice", "mixed"],
+        help="Document type for metadata filtering (default: lesson).",
+    )
+    parser.add_argument(
         "--no-mlflow", action="store_true", help="Skip MLflow logging for this run."
     )
     parser.add_argument("-v", "--verbose", action="store_true")
@@ -42,7 +49,13 @@ def main(argv: list[str] | None = None) -> int:
 
     settings = get_settings()
     try:
-        result = ingest_pdf(args.pdf, level=args.level, branch=args.branch, settings=settings)
+        result = ingest_pdf(
+            args.pdf,
+            level=args.level,
+            branch=args.branch,
+            settings=settings,
+            doc_type=args.doc_type,
+        )
     except IngestionError as e:
         print(json.dumps({"error": type(e).__name__, "message": str(e)}), file=sys.stderr)
         return 2

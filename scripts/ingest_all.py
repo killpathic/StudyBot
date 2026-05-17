@@ -28,6 +28,9 @@ DEFAULT_MANIFEST = ROOT / "data" / "pdfs" / "manifest.yaml"
 PDF_ROOT = ROOT / "data" / "pdfs"
 
 
+_ALLOWED_TYPES = {"lesson", "exam", "exercice", "mixed"}
+
+
 def _load_manifest(path: Path) -> list[dict[str, str]]:
     if not path.is_file():
         raise FileNotFoundError(f"manifest not found: {path}")
@@ -39,6 +42,12 @@ def _load_manifest(path: Path) -> list[dict[str, str]]:
         for k in ("file", "level", "branch"):
             if k not in e:
                 raise ValueError(f"manifest entry {i} is missing '{k}': {e!r}")
+        t = e.get("type", "lesson")
+        if t not in _ALLOWED_TYPES:
+            raise ValueError(
+                f"manifest entry {i} has invalid type {t!r}; allowed: {sorted(_ALLOWED_TYPES)}"
+            )
+        e["type"] = t  # normalize default
     return entries
 
 
@@ -67,9 +76,16 @@ def main(argv: list[str] | None = None) -> int:
         pdf_path = PDF_ROOT / entry["file"]
         level = entry["level"]
         branch = entry["branch"]
-        logger.info("ingesting %s → level=%s branch=%s", pdf_path.name, level, branch)
+        doc_type = entry["type"]
+        logger.info("ingesting %s → level=%s branch=%s type=%s", pdf_path, level, branch, doc_type)
         try:
-            result = ingest_pdf(pdf_path, level=level, branch=branch, settings=settings)
+            result = ingest_pdf(
+                pdf_path,
+                level=level,
+                branch=branch,
+                settings=settings,
+                doc_type=doc_type,
+            )
         except IngestionError as e:
             logger.error("rejected %s: %s", pdf_path.name, e)
             print(

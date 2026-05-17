@@ -95,21 +95,44 @@ The corpus (PDFs under `data/pdfs/`) and the ChromaDB index
 (`data/chroma/`) are tracked by **DVC**, not by git. The local DVC remote
 lives at `./dvc-storage/` (gitignored).
 
-**Manifest.** Every PDF must be listed in `data/pdfs/manifest.yaml`:
+**Layout.** PDFs are organized in subfolders by level, branch, and type:
+
+```
+data/pdfs/
+  <level>/<branch>/<type>/<file>.pdf
+```
+
+The path is a convention for navigation; the manifest is the truth.
+
+**Manifest.** Every PDF must be listed in `data/pdfs/manifest.yaml` with
+its tags:
 
 ```yaml
 pdfs:
-  - file: svt-2bac-chap1.pdf
+  - file: 2bac/svt/lesson/svt-2bac-genetique.pdf
     level: 2bac
     branch: svt
-  - file: pc-1bac-chap3.pdf
+    type: lesson
+  - file: 2bac/svt/exam/svt-2bac-national-2024.pdf
+    level: 2bac
+    branch: svt
+    type: exam
+  - file: 1bac/pc/exercice/pc-1bac-tp-electricite.pdf
     level: 1bac
     branch: pc
+    type: exercice
 ```
 
-Allowed `level` values: `tronc_commun | 1bac | 2bac`. `branch` values:
-`sm | pc | svt | lettres | economie` (extend in the manifest entry when
-you need a new one).
+Allowed values:
+
+- `level`: `tronc_commun | 1bac | 2bac`
+- `branch`: `sm | pc | svt | lettres | economie` (extend as needed)
+- `type`:  `lesson | exam | exercice | mixed` (default: `lesson`)
+
+`type` is stored as chunk metadata only — it does **not** split the
+Chroma collection. One collection per `(level, branch)`. The `type` tag
+is there so eval slices and future UI filters can ask "answer using only
+exam-style material" without re-indexing.
 
 **Rebuild the index from scratch:**
 

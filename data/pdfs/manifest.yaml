@@ -1,0 +1,23 @@
+# StudyBot ingestion manifest.
+#
+# This is the source of truth for `dvc repro ingest`. Each entry maps a PDF
+# in this directory to the (level, branch) collection it should be indexed
+# into. The PDF files themselves are gitignored — they live under DVC.
+#
+# Allowed level values:  tronc_commun | 1bac | 2bac
+# Allowed branch values: sm | pc | svt | lettres | economie  (extend as needed)
+#
+# Add one entry per file. Order is preserved — duplicates with the same
+# (file, level, branch) are deduplicated by content hash inside the
+# pipeline, so re-running is idempotent.
+#
+# Example (uncomment + edit when real PDFs land):
+# pdfs:
+#   - file: svt-2bac-chap1.pdf
+#     level: 2bac
+#     branch: svt
+#   - file: pc-1bac-chap3.pdf
+#     level: 1bac
+#     branch: pc
+
+pdfs: []

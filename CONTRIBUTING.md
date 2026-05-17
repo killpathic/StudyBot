@@ -91,12 +91,44 @@ curl http://localhost:8000/health
 
 ## Data + DVC
 
-The corpus and ChromaDB index are tracked by DVC (Phase 3.5+), not by git.
+The corpus (PDFs under `data/pdfs/`) and the ChromaDB index
+(`data/chroma/`) are tracked by **DVC**, not by git. The local DVC remote
+lives at `./dvc-storage/` (gitignored).
+
+**Manifest.** Every PDF must be listed in `data/pdfs/manifest.yaml`:
+
+```yaml
+pdfs:
+  - file: svt-2bac-chap1.pdf
+    level: 2bac
+    branch: svt
+  - file: pc-1bac-chap3.pdf
+    level: 1bac
+    branch: pc
+```
+
+Allowed `level` values: `tronc_commun | 1bac | 2bac`. `branch` values:
+`sm | pc | svt | lettres | economie` (extend in the manifest entry when
+you need a new one).
+
+**Rebuild the index from scratch:**
 
 ```bash
-dvc repro ingest          # rebuild the index
-dvc push                  # push to the local DVC remote (./dvc-storage)
+dvc repro ingest          # runs scripts/ingest_all.py end-to-end
 ```
+
+**Push / pull the corpus + index to the local remote:**
+
+```bash
+dvc push                  # publishes data/pdfs/ and data/chroma/ to ./dvc-storage
+dvc pull                  # the inverse, on a fresh clone
+```
+
+**Pre-PR checks.** Run `dvc status` to confirm `data/chroma/` matches the
+declared outputs of the `ingest` stage. PRs that change ingestion code
+(`src/studybot/ingestion/`, `scripts/ingest_all.py`, or the chunker
+config) should be accompanied by a `dvc repro` so the lockfile stays in
+sync.
 
 ## Tests
 

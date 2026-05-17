@@ -25,7 +25,9 @@ jobs:
           echo "Changed files:"
           echo "$changed"
           forbidden_regex='^(PROGRESS\.md$|CLAUDE\.md$|\.env$|mlruns/|data/pdfs/|data/chroma/|\.studybot-local/|models/scope_classifier/.*\.pkl$)'
-          violations=$(echo "$changed" | grep -E "$forbidden_regex" || true)
+          # Allowlist: explicit paths that look forbidden but are tracked on purpose.
+          allow_regex='^(data/pdfs/manifest\.yaml)$'
+          violations=$(echo "$changed" | grep -E "$forbidden_regex" | grep -vE "$allow_regex" || true)
           if [ -n "$violations" ]; then
             echo "::error::Forbidden maintainer-private files in PR:"
             echo "$violations"

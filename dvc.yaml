@@ -1,0 +1,18 @@
+stages:
+  ingest:
+    cmd: python scripts/ingest_all.py --no-mlflow
+    desc: >-
+      Re-build the ChromaDB index from every PDF listed in
+      data/pdfs/manifest.yaml. MLflow logging is disabled here so the stage
+      is a pure function of its declared deps; call scripts/ingest.py
+      manually if you want a tracked run.
+    deps:
+      - data/pdfs
+      - scripts/ingest_all.py
+      - src/studybot/ingestion
+      - src/studybot/config.py
+      - src/studybot/mlops/tracking.py
+      - pyproject.toml
+      - requirements.txt
+    outs:
+      - data/chroma

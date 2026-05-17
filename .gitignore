@@ -5,7 +5,8 @@ CLAUDE.md
 .env
 
 # Data and artifacts
-data/pdfs/
+data/pdfs/*
+!data/pdfs/manifest.yaml
 data/chroma/
 data/logs/
 mlruns/

@@ -44,6 +44,12 @@ class Settings(BaseSettings):
     retrieval_top_k: int = Field(default=5, ge=1, le=50)
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
+    # --- Ingestion ---
+    chunk_size: int = Field(default=500, ge=50, le=4096)
+    chunk_overlap: int = Field(default=50, ge=0, le=512)
+    max_pdf_mb: int = Field(default=50, ge=1, le=500)
+    max_pdf_pages: int = Field(default=500, ge=1, le=10_000)
+
     # --- Paths ---
     chroma_dir: Path = Path("./data/chroma")
     pdf_dir: Path = Path("./data/pdfs")

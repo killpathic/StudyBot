@@ -25,7 +25,7 @@ Out of scope:
 
 Please do not open a public issue for security problems.
 
-- Email the maintainer: see the GitHub profile of `@walid`.
+- Email a maintainer: see the GitHub profiles of `@killpathic` or `@yassinefartassi`.
 - Or open a **private** GitHub Security Advisory on this repository
   (`Security` tab → `Report a vulnerability`).
 

@@ -3,6 +3,16 @@
 Thanks for helping. This is a school MLOps project — small, opinionated, and
 strict about quality. Read this before opening a PR.
 
+## Maintainers
+
+StudyBot is owned jointly by two co-maintainers:
+
+- **@killpathic** (repo owner)
+- **@yassinefartassi**
+
+Both can review, approve, and merge PRs. Both are listed as CODEOWNERS on
+sensitive paths (CI, scope guard, config, governance docs).
+
 ## TL;DR
 
 1. Pick an open issue (or open one).
@@ -10,9 +20,10 @@ strict about quality. Read this before opening a PR.
 3. Code. Add tests for new logic.
 4. Run `pre-commit run --all-files` and `pytest -q` — both must pass.
 5. Open a PR against `main`. Fill in the template. CI must be green.
-6. Maintainer (`@killpathic`) reviews and merges.
+6. A maintainer reviews and merges.
 
-You cannot push directly to `main`. This applies to the maintainer too.
+You cannot push directly to `main`. This applies to the maintainers too — all
+changes land via PR.
 
 ## Setup
 
@@ -104,7 +115,7 @@ dvc push                  # push to the local DVC remote (./dvc-storage)
 
 ## Reviewer rules
 
-- Maintainer (`@killpathic`) approves all merges.
+- Either maintainer (`@killpathic` or `@yassinefartassi`) can approve merges.
 - CODEOWNERS auto-requests review on sensitive paths (CI, config, scope
   guard, security docs).
 - Reviewer asks: does this match the CHECKLIST item? Are tests honest?

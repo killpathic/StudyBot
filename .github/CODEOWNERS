@@ -1,19 +1,20 @@
-# CODEOWNERS — auto-requests review from the maintainer.
+# CODEOWNERS — auto-requests review from the maintainers.
+# StudyBot is a shared school project. Both maintainers can review and merge.
 # Order matters: later patterns override earlier ones.
 
-# Default owner for everything
-* @killpathic
+# Default owners for everything
+* @killpathic @yassinefartassi
 
 # CI and governance
-/.github/                       @killpathic
-/SECURITY.md                    @killpathic
-/CODE_OF_CONDUCT.md             @killpathic
-/CHECKLIST.md                   @killpathic
-/README.md                      @killpathic
-/CONTRIBUTING.md                @killpathic
+/.github/                       @killpathic @yassinefartassi
+/SECURITY.md                    @killpathic @yassinefartassi
+/CODE_OF_CONDUCT.md             @killpathic @yassinefartassi
+/CHECKLIST.md                   @killpathic @yassinefartassi
+/README.md                      @killpathic @yassinefartassi
+/CONTRIBUTING.md                @killpathic @yassinefartassi
 
 # Config schema (drives the whole app)
-/src/studybot/config.py         @killpathic
+/src/studybot/config.py         @killpathic @yassinefartassi
 
 # Scope guard (security-relevant — refusal behavior)
-/src/studybot/routing/          @killpathic
+/src/studybot/routing/          @killpathic @yassinefartassi

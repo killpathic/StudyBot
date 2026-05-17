@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudyBot — Assistant lycée</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900 min-h-screen">
+    <main class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+      <header class="mb-6">
+        <h1 class="text-2xl font-bold">StudyBot</h1>
+        <p class="text-sm text-slate-600">
+          Assistant pédagogique basé sur vos manuels (FR/AR uniquement).
+        </p>
+      </header>
+
+      <form id="ask-form" class="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <label class="block text-sm">
+            <span class="mb-1 block font-medium">Niveau</span>
+            <select id="level" name="level" class="w-full rounded-md border-slate-300 bg-slate-50 px-3 py-2">
+              <option value="tronc_commun">Tronc commun</option>
+              <option value="1bac">1ère Bac</option>
+              <option value="2bac">2ème Bac</option>
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="mb-1 block font-medium">Branche</span>
+            <select id="branch" name="branch" class="w-full rounded-md border-slate-300 bg-slate-50 px-3 py-2">
+              <optgroup label="Spécialisations">
+                <option value="sm">Sciences Maths</option>
+                <option value="pc">Physique-Chimie</option>
+                <option value="svt">SVT</option>
+                <option value="lettres">Lettres</option>
+                <option value="economie">Économie</option>
+              </optgroup>
+              <optgroup label="Langues">
+                <option value="arabe">Arabe</option>
+                <option value="francais">Français</option>
+                <option value="anglais" selected>Anglais</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="mb-1 block font-medium">Modèle</span>
+            <select id="model" name="model" class="w-full rounded-md border-slate-300 bg-slate-50 px-3 py-2">
+              <option value="deepseek">DeepSeek</option>
+              <option value="openai">OpenAI</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="block text-sm">
+          <span class="mb-1 block font-medium">Question</span>
+          <textarea
+            id="query" name="query" rows="3" required
+            placeholder="Écris ta question en français ou en arabe…"
+            class="w-full rounded-md border-slate-300 bg-slate-50 px-3 py-2"
+          ></textarea>
+        </label>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="submit" id="submit"
+            class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+          >Demander</button>
+          <span id="status" class="text-sm text-slate-500"></span>
+        </div>
+      </form>
+
+      <section id="result" class="mt-6 hidden">
+        <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="mb-2 flex items-center justify-between text-xs text-slate-500">
+            <span id="meta"></span>
+            <span id="scope" class="rounded-full bg-slate-100 px-2 py-0.5"></span>
+          </div>
+          <div id="answer" class="whitespace-pre-wrap leading-relaxed"></div>
+          <details class="mt-4" id="citations-wrap">
+            <summary class="cursor-pointer text-sm font-medium text-slate-700">Sources</summary>
+            <ul id="citations" class="mt-2 space-y-1 text-sm text-slate-700"></ul>
+          </details>
+        </article>
+      </section>
+
+      <footer class="mt-8 text-xs text-slate-500">
+        <p>Les réponses sont strictement basées sur les manuels indexés. Hors-sujet → refus.</p>
+      </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

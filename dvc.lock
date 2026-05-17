@@ -1,0 +1,42 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python scripts/ingest_all.py --no-mlflow
+    deps:
+    - path: data/pdfs
+      hash: md5
+      md5: 8bdc38a3d309a3bc02c45c995d204378.dir
+      size: 8008751
+      nfiles: 13
+    - path: pyproject.toml
+      hash: md5
+      md5: 73225500775cd13f66d86da36df51f8a
+      size: 386
+    - path: requirements.txt
+      hash: md5
+      md5: 50226d171ae1b360b05f6fb0aa94154c
+      size: 433
+    - path: scripts/ingest_all.py
+      hash: md5
+      md5: c31d1430e32092cba92aa1fa07f16838
+      size: 4079
+      isexec: true
+    - path: src/studybot/config.py
+      hash: md5
+      md5: a7b3c85e61588c9c89e3361caed5bf2b
+      size: 3340
+    - path: src/studybot/ingestion
+      hash: md5
+      md5: c5c7bd38c3020b778a508f3e43aabc4f.dir
+      size: 38474
+      nfiles: 14
+    - path: src/studybot/mlops/tracking.py
+      hash: md5
+      md5: 1761d1afd74bc0b4f2307c086135e70b
+      size: 4402
+    outs:
+    - path: data/chroma
+      hash: md5
+      md5: a23283745f79630e6482ff9a6b9bc4dd.dir
+      size: 2118372
+      nfiles: 5

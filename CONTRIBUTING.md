@@ -126,7 +126,8 @@ pdfs:
 Allowed values:
 
 - `level`: `tronc_commun | 1bac | 2bac`
-- `branch`: `sm | pc | svt | lettres | economie` (extend as needed)
+- `branch`: `sm | pc | svt | lettres | economie` (specialization tracks) or
+  `arabe | francais | anglais` (language subjects)
 - `type`:  `lesson | exam | exercice | mixed` (default: `lesson`)
 
 `type` is stored as chunk metadata only — it does **not** split the

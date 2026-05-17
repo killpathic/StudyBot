@@ -1,23 +1,33 @@
 # StudyBot ingestion manifest.
 #
-# This is the source of truth for `dvc repro ingest`. Each entry maps a PDF
-# in this directory to the (level, branch) collection it should be indexed
-# into. The PDF files themselves are gitignored — they live under DVC.
+# Source of truth for `dvc repro ingest`. Each entry maps a PDF on disk
+# to its (level, branch, type) tags. PDF files themselves are gitignored
+# — they live under DVC.
 #
-# Allowed level values:  tronc_commun | 1bac | 2bac
-# Allowed branch values: sm | pc | svt | lettres | economie  (extend as needed)
+# CONVENTIONAL LAYOUT (paths are relative to `data/pdfs/`):
+#   data/pdfs/<level>/<branch>/<type>/<file>.pdf
 #
-# Add one entry per file. Order is preserved — duplicates with the same
-# (file, level, branch) are deduplicated by content hash inside the
-# pipeline, so re-running is idempotent.
+#   level   ∈ tronc_commun | 1bac | 2bac
+#   branch  ∈ sm | pc | svt | lettres | economie   (extend as needed)
+#   type    ∈ lesson | exam | exercice | mixed     (default: lesson)
+#
+# The path is a convention to make `ls` navigable; this manifest is the
+# truth. Order is preserved. Re-runs are idempotent (deduplicated by
+# content hash inside the pipeline).
 #
 # Example (uncomment + edit when real PDFs land):
 # pdfs:
-#   - file: svt-2bac-chap1.pdf
+#   - file: 2bac/svt/lesson/svt-2bac-genetique.pdf
 #     level: 2bac
 #     branch: svt
-#   - file: pc-1bac-chap3.pdf
+#     type: lesson
+#   - file: 2bac/svt/exam/svt-2bac-national-2024.pdf
+#     level: 2bac
+#     branch: svt
+#     type: exam
+#   - file: 1bac/pc/exercice/pc-1bac-tp-electricite.pdf
 #     level: 1bac
 #     branch: pc
+#     type: exercice
 
 pdfs: []

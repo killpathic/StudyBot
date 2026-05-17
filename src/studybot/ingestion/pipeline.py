@@ -36,6 +36,7 @@ def ingest_pdf(
     settings: Settings,
     embedder: Embedder | None = None,
     store: ChromaStore | None = None,
+    doc_type: str = "lesson",
 ) -> IngestResult:
     """Run the full pipeline. Returns a structured result; raises on rejection.
 
@@ -55,6 +56,7 @@ def ingest_pdf(
         chunk_size=settings.chunk_size,
         overlap=settings.chunk_overlap,
         tokenizer=embedder,
+        doc_type=doc_type,
     )
 
     if not chunks:

@@ -57,3 +57,37 @@ def test_manifest_pdfs_must_be_list(tmp_path: Path) -> None:
     mod = _import_ingest_all()
     with pytest.raises(ValueError, match="must be a list"):
         mod._load_manifest(manifest)
+
+
+def test_manifest_type_defaults_to_lesson(tmp_path: Path) -> None:
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(
+        "pdfs:\n  - file: 2bac/svt/lesson/x.pdf\n    level: 2bac\n    branch: svt\n"
+    )
+    mod = _import_ingest_all()
+    entries = mod._load_manifest(manifest)
+    assert entries[0]["type"] == "lesson"
+
+
+def test_manifest_rejects_invalid_type(tmp_path: Path) -> None:
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(
+        "pdfs:\n  - file: x.pdf\n    level: 2bac\n    branch: svt\n    type: bogus\n"
+    )
+    mod = _import_ingest_all()
+    with pytest.raises(ValueError, match="invalid type"):
+        mod._load_manifest(manifest)
+
+
+def test_manifest_accepts_valid_types(tmp_path: Path) -> None:
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(
+        "pdfs:\n"
+        "  - {file: a.pdf, level: 2bac, branch: svt, type: lesson}\n"
+        "  - {file: b.pdf, level: 2bac, branch: svt, type: exam}\n"
+        "  - {file: c.pdf, level: 2bac, branch: svt, type: exercice}\n"
+        "  - {file: d.pdf, level: 2bac, branch: svt, type: mixed}\n"
+    )
+    mod = _import_ingest_all()
+    entries = mod._load_manifest(manifest)
+    assert [e["type"] for e in entries] == ["lesson", "exam", "exercice", "mixed"]

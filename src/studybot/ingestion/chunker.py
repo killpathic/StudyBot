@@ -92,8 +92,14 @@ def chunk_documents(
     chunk_size: int = 500,
     overlap: int = 50,
     tokenizer: _Tokenizer | None = None,
+    doc_type: str = "lesson",
 ) -> list[Chunk]:
-    """Split per-page Documents into overlapping windows; attach metadata."""
+    """Split per-page Documents into overlapping windows; attach metadata.
+
+    `doc_type` is propagated to each chunk's metadata for later filtering
+    (e.g. eval slices restricted to exam material). Allowed values are
+    convention: lesson | exam | exercice | mixed. We do NOT enforce here.
+    """
     global _WARNED_ABOUT_SEQ
     if tokenizer is not None and chunk_size > tokenizer.max_seq_length and not _WARNED_ABOUT_SEQ:
         logger.warning(
@@ -128,6 +134,7 @@ def chunk_documents(
                         "level": level,
                         "branch": branch,
                         "lang": lang,
+                        "type": doc_type,
                     },
                 )
             )

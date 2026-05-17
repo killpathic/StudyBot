@@ -31,4 +31,44 @@
 #     branch: pc
 #     type: exercice
 
-pdfs: []
+pdfs:
+  - file: tronc_commun/anglais/exam/NWI1NWVhZDZmNWE3YmVmMzU5MjhmYzgyYjgxMGE3MTh8MTc3OTAzOTMzOHwzNzM1MmI0ZWFkNmNlNTU0ZGFmZGI3MjMzYmRhNDFiZWM2NWZiNDBhMmVlMTc1YTczZWRkZjZhMzc1ZmM0MDA4.pdf
+    level: tronc_commun
+    branch: anglais
+    type: exam
+  - file: tronc_commun/anglais/exam/YWFiMDA3Njk3MmE1NGY4YzZiNDgyN2JiM2QzMzM4YTN8MTc3OTAzOTMxMnw5YjRhOTEwOWFiMjcxMGUzMWFhMWYzNDI4MmMwOGZkMTNiYTZhODFlMmQ1ZDI3OTNkZGY5YzA4ZTkzODcyMzgz.pdf
+    level: tronc_commun
+    branch: anglais
+    type: exam
+  - file: tronc_commun/anglais/exercice/OGY3NDlhNTE0ZGNlMTQyNDBiZGYzNzc1NmFiMGQ5MzR8MTc3OTAzOTI5OXxlOTYxNTFjNTExMGFhZGIyYzcxNzE0ZjdjMTQ5ZTYxNTJlYmRiNzZiZjVjMDZhYjk3YWRhNTFjZTMyOTU3MzM2.pdf
+    level: tronc_commun
+    branch: anglais
+    type: exercice
+  - file: tronc_commun/anglais/exercice/ZTE5NTA4NDlhMTUyNTg4OTIxNGYwZGY2OTEyZTQ5NmF8MTc3OTAzOTI3OXwyOWZhYjIxODUzOGI4NWZiODg1YmQwZDJlZTdkYmUzMGQxMDRiNDgwMDY0MWY3YzllYjUzNDJmZTdmZTcxMTEw.pdf
+    level: tronc_commun
+    branch: anglais
+    type: exercice
+  - file: tronc_commun/anglais/lesson/MTM3MzBhZjZlMTRkYmFjYzUwYjgwYjNjOTZiYjI5ZGN8MTc3OTAzOTEwMXwwYTUwODFiNTZjZjAwZTNlYTAwZjhmNWE4NWM4ZjUxZGJmZmE3ODg2NTRmNzNmN2M4NWE0NjA3NmFlZTY3OTMx.pdf
+    level: tronc_commun
+    branch: anglais
+    type: lesson
+  - file: tronc_commun/anglais/lesson/MTViYjY2YmQ2YzNhODVjZWZmMjJhN2FiMTNiMWJlNmN8MTc3OTAzOTE0N3xmNWQ3ZWRmOTVlM2FhOGIyODIzYzI0ZDZkZjgwYzgxZWNmYmY2NDc3M2RiYTdhOGY0ZTg3YWM1MTdlZTIyOWZj.pdf
+    level: tronc_commun
+    branch: anglais
+    type: lesson
+  - file: tronc_commun/anglais/lesson/NmE4ZTJkOWNkZmNkYWU5ZjgxYTU3OTQyNTE5NWY3MDh8MTc3OTAzOTE2M3w2YTIyMTJhMTljMGYwMzUwYmNlYzIwOGFhZGUyNDJkYmUyNmQxNGMzZDk3NjliYTRlZmUwMGZhMDlkZWVjMWQ5.pdf
+    level: tronc_commun
+    branch: anglais
+    type: lesson
+  - file: tronc_commun/anglais/lesson/NzU4NmMzMTA1OTU1Y2JkMDgzMmQxNzg2ZDkwNTFhMzF8MTc3OTAzOTE1NHwzNDVhMWNkYjk4MTM5MGZlY2RkODQ2MTdlNzIwNjZhNWFmYjM0N2ZhNTRjODUzMjE5YTNlMmVkYjZmZTc5YWVl.pdf
+    level: tronc_commun
+    branch: anglais
+    type: lesson
+  - file: tronc_commun/anglais/lesson/NzhiN2Q3YTJiMjA5YTY5NjFjYmIyMmRmMWRiMGVmMGV8MTc3OTAzOTEyMHw3NWI5ZTRhOTEyMGUwYTcwYjEwZDg0ZTk1M2ZlODhlNGIzMTc4MzdmYWZmMzQwNmM3ZTcxMGIzOWM2ZGIyMjQ3.pdf
+    level: tronc_commun
+    branch: anglais
+    type: lesson
+  - file: tronc_commun/anglais/lesson/OWU4YWI4Y2JlMDY1M2VmMzdhYzg0Y2VhNzdiYmQ0NTV8MTc3OTAzOTEzNXxlMGEzMmQ0YWQxNjZkNGE0MjYyMTA1ZWNjZmVmNzYzYTU2ZTVjYmQyY2U0MGU3NjA2OWY1OTIyMWJhOTgzNjgz.pdf
+    level: tronc_commun
+    branch: anglais
+    type: lesson

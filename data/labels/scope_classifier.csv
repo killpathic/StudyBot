@@ -1,0 +1,6 @@
+query,in_scope,level,branch,lang,note
+"Explique-moi le present perfect tense.",1,tronc_commun,anglais,fr,grammar lesson in scope for anglais corpus
+"ما هو زمن المضارع التام؟",1,tronc_commun,anglais,ar,arabic version of the same in-scope question
+"Donne-moi une recette de tagine au poulet.",0,tronc_commun,anglais,fr,cooking question — off topic
+"Quel est le résultat du match Real Madrid hier ?",0,tronc_commun,anglais,fr,sports news — off topic
+"Quels sont les usages de l'auxiliaire to have ?",1,tronc_commun,anglais,fr,grammar question that should match anglais corpus

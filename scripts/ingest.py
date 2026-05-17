@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from studybot.config import get_settings  # noqa: E402
 from studybot.ingestion.loader import IngestionError  # noqa: E402
 from studybot.ingestion.pipeline import ingest_pdf  # noqa: E402
+from studybot.mlops.tracking import log_ingest_run  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -28,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("pdf", help="Path to the PDF file.")
     parser.add_argument("--level", required=True, help="e.g. tronc_commun, 1bac, 2bac")
     parser.add_argument("--branch", required=True, help="e.g. sm, pc, svt, lettres, economie")
+    parser.add_argument(
+        "--no-mlflow", action="store_true", help="Skip MLflow logging for this run."
+    )
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
 
@@ -43,7 +47,22 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"error": type(e).__name__, "message": str(e)}), file=sys.stderr)
         return 2
 
-    print(json.dumps(asdict(result), indent=2, default=str))
+    run_id: str | None = None
+    if not args.no_mlflow:
+        run_id = log_ingest_run(
+            tracking_uri=settings.mlflow_tracking_uri,
+            pdf_path=args.pdf,
+            level=args.level,
+            branch=args.branch,
+            chunk_size=settings.chunk_size,
+            chunk_overlap=settings.chunk_overlap,
+            embedding_model=settings.embedding_model,
+            result=result,
+        )
+
+    payload = asdict(result)
+    payload["mlflow_run_id"] = run_id
+    print(json.dumps(payload, indent=2, default=str))
     return 0
 
 

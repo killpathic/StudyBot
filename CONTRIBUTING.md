@@ -95,14 +95,25 @@ The corpus (PDFs under `data/pdfs/`) and the ChromaDB index
 (`data/chroma/`) are tracked by **DVC**, not by git. The local DVC remote
 lives at `./dvc-storage/` (gitignored).
 
-**Layout.** PDFs are organized in subfolders by level, branch, and type:
+**Layout.** Documents are organized in subfolders by level, branch, and type:
 
 ```
 data/pdfs/
-  <level>/<branch>/<type>/<file>.pdf
+  <level>/<branch>/<type>/<file>.{pdf,docx}
 ```
 
 The path is a convention for navigation; the manifest is the truth.
+
+**Accepted formats:** `.pdf` (passthrough) and `.docx` (auto-converted
+to PDF via LibreOffice at ingest time; the converted PDF is cached
+under `.studybot-local/converted/<sha256>.pdf` so re-ingest is cheap).
+Citations still display the original filename
+(`[source: lesson.docx, page 3]`). Installing LibreOffice is required
+only if you have `.docx` files in the corpus:
+
+```bash
+sudo apt install libreoffice
+```
 
 **Manifest.** Every PDF must be listed in `data/pdfs/manifest.yaml` with
 its tags:

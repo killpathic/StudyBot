@@ -1,0 +1,12 @@
+services:
+  studybot:
+    build: .
+    image: studybot:dev
+    container_name: studybot
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./mlruns:/app/mlruns
+    restart: unless-stopped

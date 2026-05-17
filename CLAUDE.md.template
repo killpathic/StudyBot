@@ -1,0 +1,31 @@
+# CLAUDE.md — Standing rules for Claude Code on StudyBot
+
+> This is the **public template**. The maintainer keeps a private working copy
+> at `CLAUDE.md` (gitignored). Contributors should not edit `CLAUDE.md`.
+
+## Standing rules
+
+- Be terse. No restating the request. No "Great question!" Bullets > prose.
+- Never invent libraries or APIs. If unsure, ask.
+- Never commit secrets. Use .env. detect-secrets enforces.
+- Never push to git. Maintainer pushes. You stage and commit when told "commit".
+- Never push directly to main — even maintainer goes via PR. New work goes on a
+  branch named `<type>/<short-description>` (e.g. `feat/ingestion-loader`).
+- Before any commit: `ruff check . && pytest -q && bandit -r src/ -ll`.
+  If any fail, do not commit — show the failure and stop.
+- For every commit: conventional commit message, subject under 72 chars.
+- After every commit: append to PROGRESS.md:
+  `YYYY-MM-DD HH:MM | <sha-short> | <subject>`.
+- PROGRESS.md and CLAUDE.md are MAINTAINER-PRIVATE. They are gitignored.
+  Never stage them. If you see them in `git status` somehow, stop and tell me.
+- When reading files, prefer `rg` and targeted reads over dumping whole files.
+  Do not cat files over 200 lines unless asked.
+- When researching, use subagents.
+- Use /compact past 50 turns. Tell me first.
+- /cost every 20 turns, report in one line.
+- If a task needs more than 5 files changed, propose a plan first.
+- No new dependencies without listing: why, size, license, last-release-date.
+  Add to a separate commit so the PR is easier to review.
+- Refuse-out-of-scope is a CORE feature. Test it explicitly.
+- Track B (Phase 7) is DORMANT. Do not generate synthetic labels. Do not pretend
+  the classifier works. The honest design is "wired and dormant".

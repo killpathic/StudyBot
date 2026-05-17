@@ -1,0 +1,18 @@
+[project]
+name = "studybot"
+version = "0.0.1"
+description = "RAG study assistant for Moroccan lycée (MLOps school project)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"

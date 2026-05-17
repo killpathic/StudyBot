@@ -1,0 +1,34 @@
+# Maintainer-private (NEVER commit)
+PROGRESS.md
+CLAUDE.md
+.studybot-local/
+.env
+
+# Data and artifacts
+data/pdfs/
+data/chroma/
+data/logs/
+mlruns/
+models/scope_classifier/*.pkl
+models/scope_classifier/*.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# DVC local remote
+dvc-storage/
+.claude/

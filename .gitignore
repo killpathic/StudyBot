@@ -11,7 +11,6 @@ data/chroma/
 data/logs/
 mlruns/
 models/scope_classifier/*.pkl
-models/scope_classifier/*.json
 
 # Python
 __pycache__/

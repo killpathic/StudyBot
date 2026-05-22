@@ -16,3 +16,24 @@ stages:
       - requirements.txt
     outs:
       - data/chroma
+
+  eval:
+    cmd: python scripts/evaluate.py --no-mlflow > data/eval/metrics.json
+    desc: >-
+      Run the retrieval eval harness against the current Chroma index and
+      write recall@1 / recall@k / MRR to data/eval/metrics.json. Re-runs
+      automatically when the index, eval set, or retrieval code changes.
+      MLflow logging is disabled here so the stage is a pure function of
+      its deps; use ./.studybot-local/demo eval (or scripts/evaluate.py
+      without --no-mlflow) for tracked runs.
+    deps:
+      - data/chroma
+      - data/eval/eval_set.csv
+      - scripts/evaluate.py
+      - src/studybot/retrieval
+      - src/studybot/ingestion/embedder.py
+      - src/studybot/ingestion/store.py
+      - src/studybot/config.py
+    metrics:
+      - data/eval/metrics.json:
+          cache: false

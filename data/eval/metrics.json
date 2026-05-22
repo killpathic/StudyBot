@@ -1,0 +1,9 @@
+{
+  "n_rows": 20,
+  "k": 5,
+  "recall@1": 0.9,
+  "recall@5": 1.0,
+  "mrr": 0.95,
+  "duration_seconds": 11.7,
+  "mlflow_run_id": null
+}

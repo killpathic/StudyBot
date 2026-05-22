@@ -325,6 +325,30 @@ PYTHONPATH=src python -m uvicorn studybot.main:app --host 127.0.0.1 --port 8000
 
 See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full DVC workflow.
 
+### Activating the learned scope classifier (Phase 7)
+
+The repository ships a seeded label set (`data/labels/scope_classifier.csv`,
+50 rows balanced FR/AR · in/out of scope) tied to the current corpus. The
+trained `model.pkl` is gitignored — every contributor trains it locally so
+the artifact stays in sync with the corpus they have.
+
+```bash
+PYTHONPATH=src python scripts/train_scope_classifier.py
+# logs to MLflow experiment "studybot-scope-classifier"
+# writes models/scope_classifier/{model.pkl, metadata.json}
+
+# then flip the guard in your local .env
+SCOPE_GUARD=classifier
+```
+
+`metadata.json` (committable) records the embedding model SHA, label-set size,
+and holdout accuracy/F1 so the trained state is auditable even though the
+binary blob isn't versioned in Git.
+
+When the corpus changes, the labels need to be revised and the classifier
+retrained — that's the **drift → relabel → retrain** loop this project is
+designed to demonstrate.
+
 ---
 
 ## MLOps surfaces
@@ -342,6 +366,7 @@ See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full DVC workflow.
 | **Automated eval** | `dvc repro eval` (re-runs when index/eval-set/retrieval code change) |
 | **Eval metrics** | `dvc metrics show` → `data/eval/metrics.json` (recall@1, recall@5, MRR) |
 | **DVC pipeline** | `dvc dag`, `dvc status`, `dvc repro` (chains ingest → eval) |
+| **Scope classifier (Phase 7)** | `python scripts/train_scope_classifier.py` → `models/scope_classifier/metadata.json` |
 | **Retraining trigger** | [`docs/retraining.md`](./docs/retraining.md) |
 
 ---

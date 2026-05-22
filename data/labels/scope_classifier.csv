@@ -4,3 +4,48 @@ query,in_scope,level,branch,lang,note
 "Donne-moi une recette de tagine au poulet.",0,tronc_commun,anglais,fr,cooking question — off topic
 "Quel est le résultat du match Real Madrid hier ?",0,tronc_commun,anglais,fr,sports news — off topic
 "Quels sont les usages de l'auxiliaire to have ?",1,tronc_commun,anglais,fr,grammar question that should match anglais corpus
+"Comment conjuguer le verbe to be au présent ?",1,tronc_commun,anglais,fr,matches verb-to-be lesson
+"Donne des exemples avec am, is, are.",1,tronc_commun,anglais,fr,verb-to-be examples
+"كيف نستخدم الفعل to be في الماضي؟",1,tronc_commun,anglais,ar,verb-to-be in arabic
+"Quelle est la différence entre to have et to be ?",1,tronc_commun,anglais,fr,verb-to-have + verb-to-be
+"Conjugue to have au present perfect.",1,tronc_commun,anglais,fr,verb-to-have lesson
+"كيف نصرف الفعل to have؟",1,tronc_commun,anglais,ar,verb-to-have in arabic
+"Comment poser une question avec do et does ?",1,tronc_commun,anglais,fr,verb-to-do lesson
+"Explique l'usage de do/does dans les questions.",1,tronc_commun,anglais,fr,verb-to-do lesson
+"Quels sont les différents types de phrases en anglais ?",1,tronc_commun,anglais,fr,sentence-types lesson
+"Donne un exemple de phrase interrogative en anglais.",1,tronc_commun,anglais,fr,sentence-types lesson
+"Comment forme-t-on le pluriel des noms en anglais ?",1,tronc_commun,anglais,fr,nouns lesson
+"Quels sont les types de noms en anglais ?",1,tronc_commun,anglais,fr,nouns lesson
+"Récite l'alphabet anglais.",1,tronc_commun,anglais,fr,alphabet lesson
+"Aide-moi à réviser pour l'examen d'anglais.",1,tronc_commun,anglais,fr,exam content
+"Quel genre de questions tombent à l'examen tronc commun ?",1,tronc_commun,anglais,fr,exam content
+"ما هو الحال في اللغة العربية؟",1,1bac,arabe,ar,hal-tamyiz lesson
+"اشرح الفرق بين الحال والتمييز.",1,1bac,arabe,ar,hal-tamyiz lesson
+"Explique-moi le concept de hal en arabe.",1,1bac,arabe,fr,hal-tamyiz lesson via french
+"Donne des exemples de tamyiz.",1,1bac,arabe,fr,hal-tamyiz lesson via french
+"ما هي خصائص الخطاب الإشهاري؟",1,1bac,arabe,ar,khitab-ichhari lesson
+"Quelles sont les caractéristiques du discours publicitaire ?",1,1bac,arabe,fr,khitab-ichhari via french
+"اشرح بنية الخطاب الصحفي.",1,1bac,arabe,ar,khitab-sahafi lesson
+"Comment préparer un couscous marocain ?",0,tronc_commun,anglais,fr,cooking — off topic
+"Donne-moi une recette de pâtes carbonara.",0,tronc_commun,anglais,fr,cooking — off topic
+"كيف نطبخ الطاجين؟",0,tronc_commun,anglais,ar,cooking arabic — off topic
+"Quel est le prix du pain au Maroc ?",0,tronc_commun,anglais,fr,daily life — off topic
+"Conseille-moi un restaurant à Casablanca.",0,tronc_commun,anglais,fr,lifestyle — off topic
+"Qui a gagné la Coupe du Monde 2022 ?",0,tronc_commun,anglais,fr,sports — off topic
+"Donne-moi le classement de la Botola.",0,tronc_commun,anglais,fr,sports — off topic
+"Recommande-moi un film d'action.",0,tronc_commun,anglais,fr,entertainment — off topic
+"كم النتيجة بين الرجاء والوداد؟",0,tronc_commun,anglais,ar,sports arabic — off topic
+"Quelle est la météo à Rabat demain ?",0,tronc_commun,anglais,fr,weather — off topic
+"Que s'est-il passé aux JO de Paris ?",0,tronc_commun,anglais,fr,news — off topic
+"ما أخبار اليوم؟",0,tronc_commun,anglais,ar,news arabic — off topic
+"Comment installer Python sur Windows ?",0,tronc_commun,anglais,fr,programming — off topic
+"Écris une boucle for en JavaScript.",0,tronc_commun,anglais,fr,programming — off topic
+"Qu'est-ce que React ?",0,tronc_commun,anglais,fr,programming — off topic
+"Explique-moi la photosynthèse.",0,tronc_commun,anglais,fr,svt — not in current corpus
+"Qu'est-ce que la loi d'Ohm ?",0,tronc_commun,anglais,fr,physique — not in current corpus
+"Résous l'équation x² - 5x + 6 = 0.",0,tronc_commun,anglais,fr,maths — not in current corpus
+"اشرح نظرية فيثاغورس.",0,tronc_commun,anglais,ar,maths arabic — not in current corpus
+"Qu'est-ce que la mitose ?",0,tronc_commun,anglais,fr,svt — not in current corpus
+"Comment soigner un mal de tête ?",0,tronc_commun,anglais,fr,health — off topic
+"Quels sont les bienfaits du sport ?",0,tronc_commun,anglais,fr,health — off topic
+"كيف أتخلص من القلق؟",0,tronc_commun,anglais,ar,health arabic — off topic

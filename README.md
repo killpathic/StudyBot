@@ -371,6 +371,17 @@ designed to demonstrate.
 
 ---
 
+## Roadmap
+
+- **Phase 8 — Drop-and-forget ingestion** *(planned, spec only)*:
+  watchdog daemon that auto-syncs `manifest.yaml` and triggers
+  `dvc repro` when a PDF or DOCX lands in the corpus tree, with
+  MLflow tagging and drift-aware classifier alerts. See
+  [`docs/phase-8-auto-ingest.md`](./docs/phase-8-auto-ingest.md)
+  for the full plan, PR sequence, and acceptance criteria.
+
+---
+
 ## Contributing
 
 **Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before opening a PR.**

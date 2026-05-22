@@ -339,7 +339,9 @@ See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full DVC workflow.
 | **Drift log** (out-of-scope) | `data/logs/drift.jsonl` |
 | **MLflow UI** | `mlflow ui --backend-store-uri ./mlruns` → http://localhost:5000 |
 | **Eval harness** | `python scripts/evaluate.py --k 5 --threshold 0.7` |
-| **DVC pipeline** | `dvc dag`, `dvc status`, `dvc repro ingest` |
+| **Automated eval** | `dvc repro eval` (re-runs when index/eval-set/retrieval code change) |
+| **Eval metrics** | `dvc metrics show` → `data/eval/metrics.json` (recall@1, recall@5, MRR) |
+| **DVC pipeline** | `dvc dag`, `dvc status`, `dvc repro` (chains ingest → eval) |
 | **Retraining trigger** | [`docs/retraining.md`](./docs/retraining.md) |
 
 ---

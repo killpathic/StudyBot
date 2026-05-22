@@ -40,3 +40,42 @@ stages:
       md5: ecfc24d29a498f07922e931607bbdbd8.dir
       size: 4515272
       nfiles: 9
+  eval:
+    cmd: python scripts/evaluate.py --no-mlflow > data/eval/metrics.json
+    deps:
+    - path: data/chroma
+      hash: md5
+      md5: e1faeb98f5c1c7a07b946d163a94c046.dir
+      size: 4515272
+      nfiles: 9
+    - path: data/eval/eval_set.csv
+      hash: md5
+      md5: 460e446eeb4fdb6428a7e60ee9410c8c
+      size: 4433
+    - path: scripts/evaluate.py
+      hash: md5
+      md5: 77f4da84fa163335b2b1009592b2da5f
+      size: 5655
+      isexec: true
+    - path: src/studybot/config.py
+      hash: md5
+      md5: 4dce6e37c6e78231bfd3219f8451adca
+      size: 4103
+    - path: src/studybot/ingestion/embedder.py
+      hash: md5
+      md5: dafd825c3f78cb32c1c49f37df0226c7
+      size: 1647
+    - path: src/studybot/ingestion/store.py
+      hash: md5
+      md5: d279d8bc004fa36d17e535b0f2e4d54f
+      size: 3123
+    - path: src/studybot/retrieval
+      hash: md5
+      md5: 00b559e094202341ea68a15d9367041f.dir
+      size: 7170
+      nfiles: 6
+    outs:
+    - path: data/eval/metrics.json
+      hash: md5
+      md5: 89ef9e7711d323d3852efc0a96eb7f7b
+      size: 135

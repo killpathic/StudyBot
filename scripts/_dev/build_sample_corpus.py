@@ -65,23 +65,9 @@ def build_hal_docx() -> Path:
     out = SAMPLE / "1bac" / "arabe" / "lesson" / "sample_hal.docx"
     doc = Document()
     doc.add_heading("1ère BAC - Arabe - درس الحال", level=1)
-    doc.add_paragraph(
-        "الحال اسم نكرة منصوب "
-        "يبيّن هيئة صاحبه عند "
-        "وقوع الفعل."
-    )
-    doc.add_paragraph(
-        "أمثلة: "
-        "جاء الطالبُ مبتسمًا. "
-        "خرجتُ مسرورًا. "
-        "عاد اللاعبونَ فرِحينَ."
-    )
-    doc.add_paragraph(
-        "أنواع الحال: "
-        "(1) حال مفردة، "
-        "(2) حال جملة، "
-        "(3) حال شبه جملة."
-    )
+    doc.add_paragraph("الحال اسم نكرة منصوب يبيّن هيئة صاحبه عند وقوع الفعل.")
+    doc.add_paragraph("أمثلة: جاء الطالبُ مبتسمًا. خرجتُ مسرورًا. عاد اللاعبونَ فرِحينَ.")
+    doc.add_paragraph("أنواع الحال: (1) حال مفردة، (2) حال جملة، (3) حال شبه جملة.")
     doc.add_paragraph(
         "Note (FR) : ceci est un document synthetique fourni avec StudyBot "
         "pour que la demo fonctionne sur un clone neuf. Remplacez-le par "

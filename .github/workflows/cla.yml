@@ -32,8 +32,6 @@ jobs:
           path-to-document: "https://github.com/killpathic/StudyBot/blob/main/.github/CONTRIBUTORS_AGREEMENT.md"
           branch: "main"
           allowlist: "killpathic,dependabot[bot],dependabot"
-          remote-organization-name: "killpathic"
-          remote-repository-name: "StudyBot"
           create-file-commit-message: "chore(cla): record contributor signature"
           signed-commit-message: "chore(cla): $contributorName signed the CLA"
           custom-notsigned-prcomment: >-

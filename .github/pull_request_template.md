@@ -19,6 +19,7 @@
 - [ ] Tests added or updated for new logic
 - [ ] Docs updated if behavior/API changed
 - [ ] No edits to `PROGRESS.md` or `CLAUDE.md` (maintainer-private, gitignored)
+- [ ] No third-party corpus content under `data/pdfs/` outside `_sample/` (real lesson PDFs/DOCX are gitignored on purpose)
 - [ ] If a dependency was added: separate commit + why/size/license/last-release in description
 
 ## Breaking changes

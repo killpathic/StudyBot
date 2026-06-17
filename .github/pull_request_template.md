@@ -3,8 +3,9 @@
 ## Summary
 <!-- 1-3 sentences. Why this change, not what. -->
 
-## Linked CHECKLIST item / issue
-<!-- e.g. "Phase 2 — PDF ingestion pipeline" or "Fixes #12" -->
+## Linked issue
+<!-- e.g. "Fixes #12" -->
+
 
 ## Changes
 <!-- Bulleted list of the meaningful changes. Skip trivia. -->
@@ -18,7 +19,7 @@
 - [ ] No secrets committed (detect-secrets clean)
 - [ ] Tests added or updated for new logic
 - [ ] Docs updated if behavior/API changed
-- [ ] No edits to `PROGRESS.md` or `CLAUDE.md` (maintainer-private, gitignored)
+- [ ] No edits to maintainer-private files (gitignored on purpose — CI rejects PRs that touch them)
 - [ ] No third-party corpus content under `data/pdfs/` outside `_sample/` (real lesson PDFs/DOCX are gitignored on purpose)
 - [ ] If a dependency was added: separate commit + why/size/license/last-release in description
 

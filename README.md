@@ -331,8 +331,6 @@ StudyBot/
 ├── LICENSE                         GNU AGPL-3.0-or-later
 ├── LEGAL.md                        jurisdiction · commercial license · CLA pointer
 ├── CHANGELOG.md                    Keep-a-Changelog per-release record
-├── CHECKLIST.md                    build phases + acceptance criteria
-├── PROMPTS.md                      Claude Code prompts the maintainer uses
 ├── CONTRIBUTING.md                 PR process · signed commits · DVC docs
 ├── SECURITY.md                     vulnerability reporting policy
 ├── CODE_OF_CONDUCT.md              Contributor Covenant 2.1

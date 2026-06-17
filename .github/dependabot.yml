@@ -1,10 +1,10 @@
 version: 2
 
 # Routine version bumps for Python deps are DISABLED on purpose.
-# Why: this is a school MLOps project; the stack is pinned in CHECKLIST.md.
-#   Weekly bumps cascade into majors (chromadb, mlflow, openai) before the
-#   features that depend on them exist. We do dep bumps deliberately at the
-#   end of each phase, with the eval suite as the regression gate.
+# Why: the stack is pinned and weekly bumps cascade into majors
+#   (chromadb, mlflow, openai) before the features that depend on
+#   them exist. Dep bumps are done deliberately, with the eval suite
+#   as the regression gate.
 # Security-only updates are still active via the repo-level
 # `dependabot-security-updates` setting (enabled).
 updates:

@@ -46,8 +46,8 @@ learning. The model itself does not train on user prompts.
 
 ## Explicitly out of scope
 
-- **Auto-generating scope labels.** The CLAUDE.md no-synthetic-labels
-  rule still holds. Phase 8 alerts the operator; the operator labels.
+- **Auto-generating scope labels.** The no-synthetic-labels rule still
+  holds. Phase 8 alerts the operator; the operator labels.
 - **Auto-deleting Chroma entries** when a PDF is removed. Append-only
   is a feature, not a bug: re-running ingest after a manual `dvc gc`
   is the explicit path.

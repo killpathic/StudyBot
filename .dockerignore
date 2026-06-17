@@ -16,6 +16,9 @@ __pycache__/
 .studybot-local/
 PROGRESS.md
 CLAUDE.md
+CLAUDE.md.template
+PROMPTS.md
+CHECKLIST.md
 models/scope_classifier/*.pkl
 dvc-storage/
 .dvc/cache/

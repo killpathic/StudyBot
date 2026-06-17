@@ -3,7 +3,7 @@ name = "studybot"
 version = "0.1.0"
 description = "RAG study assistant for Moroccan lycée (MLOps school project)"
 requires-python = ">=3.11"
-license = { text = "MIT OR Apache-2.0" }
+license = { text = "AGPL-3.0-or-later" }
 authors = [{ name = "Walid G" }]
 
 [tool.ruff]

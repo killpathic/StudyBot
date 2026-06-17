@@ -1,7 +1,7 @@
 # StudyBot — RAG Study Assistant for Moroccan Lycée
 
 [![CI](https://github.com/killpathic/StudyBot/actions/workflows/ci.yml/badge.svg)](https://github.com/killpathic/StudyBot/actions/workflows/ci.yml)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](./LICENSE)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
 [![Made for MLOps coursework](https://img.shields.io/badge/scope-school%20MLOps%20project-orange.svg)](#what-it-explicitly-is-not)
 
@@ -423,17 +423,19 @@ all changes land via PR.
 
 ## License
 
-StudyBot is dual-licensed under either of:
+StudyBot is published under the
+[**GNU Affero General Public License v3.0**](./LICENSE) (`AGPL-3.0-or-later`).
 
-- [MIT License](./LICENSE-MIT)
-- [Apache License 2.0](./LICENSE-APACHE)
+If you run a modified version as a network service, AGPLv3 §13 requires
+you to publish your full source code to every user of that service. See
+[`LEGAL.md`](./LEGAL.md) for the jurisdiction anchor (Casablanca,
+Morocco), the **commercial-licensing** opt-out path for proprietary use,
+and the **Contributor License Agreement** that every external pull
+request must sign before merge.
 
-at your option (Rust-style). `SPDX-License-Identifier: MIT OR Apache-2.0`.
-
-The dual license covers the **code** and the synthetic sample documents
-under `data/pdfs/_sample/`. It does **not** apply to any third-party
-documents (PDF/DOCX) a user places under `data/pdfs/` to use with
-StudyBot — those remain owned by their respective copyright holders.
+The AGPLv3 license covers the **code** and the two synthetic sample
+documents under `data/pdfs/_sample/`. It does **not** apply to any
+third-party documents (PDF/DOCX) a user places under `data/pdfs/`.
 
 ## Changelog
 

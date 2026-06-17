@@ -175,8 +175,8 @@ sync.
 - Updated tests.
 - Updated docs if behavior or API changed.
 - A linked CHECKLIST item (most work maps to a phase).
-- No changes to `PROGRESS.md` or `CLAUDE.md` — those are maintainer-private
-  and gitignored. CI rejects PRs that touch them.
+- No changes to maintainer-private files (gitignored on purpose). CI
+  rejects PRs that touch them.
 
 ## Reviewer rules
 

@@ -79,7 +79,7 @@ soutenance and runs on a fresh clone with the synthetic sample corpus.
 - `data/pdfs/` is gitignored except for `manifest.yaml`, the BYO
   `README.md`, `.gitkeep`, and the `_sample/` subtree — so dropping a
   real lesson PDF locally cannot accidentally ship it.
-- `PROGRESS.md`, `CLAUDE.md`, `.env`, `mlruns/`, `data/chroma/`, and
+- Maintainer-private notes, `.env`, `mlruns/`, `data/chroma/`, and
   `models/scope_classifier/*.pkl` are gitignored; a `required-files`
   CI check fails any PR that adds or modifies them.
 

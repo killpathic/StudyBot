@@ -1,6 +1,9 @@
 # Maintainer-private (NEVER commit)
 PROGRESS.md
 CLAUDE.md
+CLAUDE.md.template
+PROMPTS.md
+CHECKLIST.md
 .studybot-local/
 .env
 

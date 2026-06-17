@@ -24,7 +24,7 @@ jobs:
           changed=$(git diff --name-only "$base" "$head")
           echo "Changed files:"
           echo "$changed"
-          forbidden_regex='^(PROGRESS\.md$|CLAUDE\.md$|\.env$|mlruns/|data/pdfs/|data/chroma/|\.studybot-local/|models/scope_classifier/.*\.pkl$)'
+          forbidden_regex='^(PROGRESS\.md$|CLAUDE\.md$|CLAUDE\.md\.template$|PROMPTS\.md$|CHECKLIST\.md$|\.env$|mlruns/|data/pdfs/|data/chroma/|\.studybot-local/|models/scope_classifier/.*\.pkl$)'
           # Allowlist: explicit paths that look forbidden but are tracked on purpose.
           # The data/pdfs/ tree is gitignored EXCEPT for: manifest.yaml,
           # the BYO-corpus README, .gitkeep, and the synthetic _sample/

@@ -3,11 +3,13 @@
 Thanks for helping. This is a school MLOps project — small, opinionated, and
 strict about quality. Read this before opening a PR.
 
-## Maintainer
+## Maintainers
 
-StudyBot is owned and maintained by **@killpathic**. The maintainer
-reviews, approves, and merges all PRs, and is listed as the CODEOWNER on
-every path.
+- **`@killpathic`** — owner and lead maintainer. Architecture,
+  implementation, releases, and the CODEOWNER of record on every path.
+  Final say on merges.
+- **`@yassinefartassi`** — co-maintainer. Review and approval of
+  pull requests during the early phases of the project.
 
 ## TL;DR
 

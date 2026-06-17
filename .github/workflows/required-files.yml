@@ -21,7 +21,10 @@ jobs:
           base="${{ github.event.pull_request.base.sha }}"
           head="${{ github.event.pull_request.head.sha }}"
           echo "Diffing $base..$head"
-          changed=$(git diff --name-only "$base" "$head")
+          # Only flag additions and modifications — deletions are fine
+          # (we want to allow PRs that untrack accidentally-committed
+          # private files).
+          changed=$(git diff --name-only --diff-filter=AM "$base" "$head")
           echo "Changed files:"
           echo "$changed"
           forbidden_regex='^(PROGRESS\.md$|CLAUDE\.md$|CLAUDE\.md\.template$|PROMPTS\.md$|CHECKLIST\.md$|\.env$|mlruns/|data/pdfs/|data/chroma/|\.studybot-local/|models/scope_classifier/.*\.pkl$)'

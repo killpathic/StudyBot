@@ -1,8 +1,9 @@
 # StudyBot ingestion manifest.
 #
-# Source of truth for `dvc repro ingest`. Each entry maps a PDF on disk
-# to its (level, branch, type) tags. PDF files themselves are gitignored
-# — they live under DVC.
+# Source of truth for `dvc repro ingest`. Each entry maps a PDF or DOCX
+# on disk to its (level, branch, type) tags. Content files themselves
+# are gitignored — see data/pdfs/README.md for the bring-your-own-corpus
+# convention.
 #
 # CONVENTIONAL LAYOUT (paths are relative to `data/pdfs/`):
 #   data/pdfs/<level>/<branch>/<type>/<file>.{pdf,docx}
@@ -18,51 +19,16 @@
 # truth. Order is preserved. Re-runs are idempotent (deduplicated by
 # content hash inside the pipeline).
 #
-# Example (uncomment + edit when real PDFs land):
-# pdfs:
-#   - file: 2bac/svt/lesson/svt-2bac-genetique.pdf
-#     level: 2bac
-#     branch: svt
-#     type: lesson
+# The two entries below are synthetic samples shipped with the repo so
+# the demo works on a fresh clone. Replace with your own real entries
+# under the same schema.
 
 pdfs:
-  - file: tronc_commun/anglais/exam/tc-anglais-exam-anisse-2015.pdf
-    level: tronc_commun
-    branch: anglais
-    type: exam
-  - file: tronc_commun/anglais/lesson/tc-anglais-lesson-alphabet.pdf
+  - file: _sample/tronc_commun/anglais/lesson/sample_to_be.pdf
     level: tronc_commun
     branch: anglais
     type: lesson
-  - file: tronc_commun/anglais/lesson/tc-anglais-lesson-nouns.pdf
-    level: tronc_commun
-    branch: anglais
-    type: lesson
-  - file: tronc_commun/anglais/lesson/tc-anglais-lesson-sentence-types.pdf
-    level: tronc_commun
-    branch: anglais
-    type: lesson
-  - file: tronc_commun/anglais/lesson/tc-anglais-lesson-verb-to-be.pdf
-    level: tronc_commun
-    branch: anglais
-    type: lesson
-  - file: tronc_commun/anglais/lesson/tc-anglais-lesson-verb-to-do.pdf
-    level: tronc_commun
-    branch: anglais
-    type: lesson
-  - file: tronc_commun/anglais/lesson/tc-anglais-lesson-verb-to-have.pdf
-    level: tronc_commun
-    branch: anglais
-    type: lesson
-  - file: 1bac/arabe/lesson/1bac-arabe-lesson-hal-tamyiz.pdf
-    level: 1bac
-    branch: arabe
-    type: lesson
-  - file: 1bac/arabe/lesson/1bac-arabe-lesson-khitab-ichhari.docx
-    level: 1bac
-    branch: arabe
-    type: lesson
-  - file: 1bac/arabe/lesson/1bac-arabe-lesson-khitab-sahafi.docx
+  - file: _sample/1bac/arabe/lesson/sample_hal.docx
     level: 1bac
     branch: arabe
     type: lesson

@@ -26,7 +26,10 @@ jobs:
           echo "$changed"
           forbidden_regex='^(PROGRESS\.md$|CLAUDE\.md$|\.env$|mlruns/|data/pdfs/|data/chroma/|\.studybot-local/|models/scope_classifier/.*\.pkl$)'
           # Allowlist: explicit paths that look forbidden but are tracked on purpose.
-          allow_regex='^(data/pdfs/manifest\.yaml)$'
+          # The data/pdfs/ tree is gitignored EXCEPT for: manifest.yaml,
+          # the BYO-corpus README, .gitkeep, and the synthetic _sample/
+          # subtree (original works shipped under the repo dual license).
+          allow_regex='^(data/pdfs/manifest\.yaml|data/pdfs/README\.md|data/pdfs/\.gitkeep|data/pdfs/_sample/.*)$'
           violations=$(echo "$changed" | grep -E "$forbidden_regex" | grep -vE "$allow_regex" || true)
           if [ -n "$violations" ]; then
             echo "::error::Forbidden maintainer-private files in PR:"

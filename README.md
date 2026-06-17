@@ -1,11 +1,17 @@
 # StudyBot — RAG Study Assistant for Moroccan Lycée
 
+[![CI](https://github.com/killpathic/StudyBot/actions/workflows/ci.yml/badge.svg)](https://github.com/killpathic/StudyBot/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](./LICENSE)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
+[![Made for MLOps coursework](https://img.shields.io/badge/scope-school%20MLOps%20project-orange.svg)](#what-it-explicitly-is-not)
+
 A retrieval-augmented chatbot that answers student questions strictly from
 uploaded course materials (PDF / DOCX). Built as a school **MLOps** project
 end-to-end: ingestion, retrieval, scope guarding, two swappable LLM
 backends, structured logging, Prometheus metrics, MLflow experiment
-tracking, DVC for corpus + index versioning, and a dormant learned
-scope classifier slot.
+tracking, DVC for corpus + index versioning, and a switchable learned
+scope classifier (similarity-threshold by default, retrainable classifier
+behind a one-line `.env` flip).
 
 ## What it does
 
@@ -400,7 +406,7 @@ Short version:
 3. Code. Add tests for new logic.
 4. Before pushing: `pre-commit run --all-files` and `pytest -q` must pass.
 5. Open a PR against `main`. Fill in the template. CI must be green.
-6. Wait for review from a maintainer (`@killpathic` or `@yassinefartassi`).
+6. Wait for review from a maintainer (`@killpathic`).
 
 You cannot push directly to `main`. This applies to the maintainers too —
 all changes land via PR.
@@ -413,9 +419,23 @@ all changes land via PR.
   `CHECKLIST.md`, `README.md`, `src/studybot/config.py`, and
   `src/studybot/routing/`.
 - **Issue + PR templates** keep discussions structured.
-- **Maintainers**: `@killpathic` and `@yassinefartassi` (joint authority
-  on architecture, merges, releases).
+- **Maintainer**: `@killpathic` (architecture, merges, releases).
 
 ## License
 
-Educational use. To be decided before any public release.
+StudyBot is dual-licensed under either of:
+
+- [MIT License](./LICENSE-MIT)
+- [Apache License 2.0](./LICENSE-APACHE)
+
+at your option (Rust-style). `SPDX-License-Identifier: MIT OR Apache-2.0`.
+
+The dual license covers the **code** and the synthetic sample documents
+under `data/pdfs/_sample/`. It does **not** apply to any third-party
+documents (PDF/DOCX) a user places under `data/pdfs/` to use with
+StudyBot — those remain owned by their respective copyright holders.
+
+## Changelog
+
+See [`CHANGELOG.md`](./CHANGELOG.md) for the per-release record. Latest
+release: **v0.1.0** (2026-06-17).

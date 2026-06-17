@@ -5,8 +5,14 @@ CLAUDE.md
 .env
 
 # Data and artifacts
+# Corpus content is third-party copyrighted (Moroccan textbooks).
+# The public repo ships only the synthetic _sample/ subtree.
 data/pdfs/*
 !data/pdfs/manifest.yaml
+!data/pdfs/.gitkeep
+!data/pdfs/README.md
+!data/pdfs/_sample/
+!data/pdfs/_sample/**
 data/chroma/
 data/logs/
 mlruns/

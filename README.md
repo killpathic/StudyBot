@@ -316,14 +316,22 @@ in French or Arabic.
 PYTHONPATH=src python -m uvicorn studybot.main:app --host 127.0.0.1 --port 8000
 ```
 
-### Adding documents
+### Adding documents (bring your own corpus)
 
-1. Drop `.pdf` or `.docx` files under `data/pdfs/<level>/<branch>/<type>/`.
+The public repo ships only two tiny synthetic samples under
+`data/pdfs/_sample/` so the demo works on a fresh clone. Real lesson
+content is not redistributable. To run StudyBot against your own corpus:
+
+1. Drop `.pdf` or `.docx` files under
+   `data/pdfs/<level>/<branch>/<type>/`.
 2. List each in `data/pdfs/manifest.yaml`.
-3. `dvc repro ingest` — rebuilds the Chroma index.
+3. `dvc repro ingest` — rebuilds the Chroma index (append-only, safe
+   to re-run).
 4. `dvc push` — replicates to the local DVC remote.
 
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full DVC workflow.
+See [`data/pdfs/README.md`](./data/pdfs/README.md) for the full folder
+convention and the `_sample/` overview, and
+[`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full DVC workflow.
 
 ### Activating the learned scope classifier (Phase 7)
 

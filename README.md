@@ -424,8 +424,12 @@ all changes land via PR.
 - **`main`** is the only long-lived branch. PRs only.
 - **Required CI checks**: `lint`, `test`, `security`,
   `forbid maintainer-private files`, `cla`.
-- **CODEOWNERS**: `* @killpathic` (single owner).
-- **Maintainer**: `@killpathic` (architecture, merges, releases).
+- **CODEOWNERS**: `* @killpathic` (owner of record for technical merges).
+- **Maintainers**:
+  - **`@killpathic`** — owner and lead maintainer. Architecture,
+    implementation, releases, and final say on merges.
+  - **`@yassinefartassi`** — co-maintainer. Review and approval of
+    pull requests during the early phases of the project.
 
 ---
 

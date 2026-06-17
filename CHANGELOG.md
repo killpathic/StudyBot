@@ -6,7 +6,23 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **Relicensed** the project from `MIT OR Apache-2.0` (v0.1.0) to
+  `AGPL-3.0-or-later`. Forks of v0.1.0 and prior remain available under
+  the original dual license; **all commits after this change** are
+  AGPLv3. See [`LEGAL.md`](./LEGAL.md) for the jurisdiction anchor and
+  the commercial-licensing path.
+
+### Added
+
+- [`LEGAL.md`](./LEGAL.md) — jurisdiction (Casablanca, Morocco),
+  commercial-license contact, CLA pointer, corpus carve-out, trademark
+  reservation.
+- [`.github/CONTRIBUTORS_AGREEMENT.md`](./.github/CONTRIBUTORS_AGREEMENT.md) —
+  CLA v1.0 text. Required for every external contribution.
+- `.github/workflows/cla.yml` — CLA Assistant Lite workflow enforces
+  signature on every PR (allowlisted: maintainer, Dependabot).
 
 ## [0.1.0] — 2026-06-17
 

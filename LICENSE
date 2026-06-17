@@ -1,0 +1,19 @@
+StudyBot is dual-licensed under either of:
+
+  * Apache License, Version 2.0 — see [LICENSE-APACHE](LICENSE-APACHE)
+  * MIT License — see [LICENSE-MIT](LICENSE-MIT)
+
+at your option.
+
+SPDX-License-Identifier: MIT OR Apache-2.0
+
+## Note on the corpus
+
+This license applies only to the source code, configuration, scripts, and
+documentation in this repository. It does **not** apply to any third-party
+content (PDF, DOCX, or other documents) that a user may place under
+`data/pdfs/` to use with StudyBot. The synthetic sample documents shipped
+under `data/pdfs/_sample/` are original works authored for this project
+and fall under the dual license above.
+
+Copyright (c) 2026 Walid G

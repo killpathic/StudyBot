@@ -3,15 +3,11 @@
 Thanks for helping. This is a school MLOps project — small, opinionated, and
 strict about quality. Read this before opening a PR.
 
-## Maintainers
+## Maintainer
 
-StudyBot is owned jointly by two co-maintainers:
-
-- **@killpathic** (repo owner)
-- **@yassinefartassi**
-
-Both can review, approve, and merge PRs. Both are listed as CODEOWNERS on
-sensitive paths (CI, scope guard, config, governance docs).
+StudyBot is owned and maintained by **@killpathic**. The maintainer
+reviews, approves, and merges all PRs, and is listed as the CODEOWNER on
+every path.
 
 ## TL;DR
 
@@ -182,15 +178,39 @@ sync.
 
 ## Reviewer rules
 
-- Either maintainer (`@killpathic` or `@yassinefartassi`) can approve merges.
-- CODEOWNERS auto-requests review on sensitive paths (CI, config, scope
-  guard, security docs).
+- The maintainer (`@killpathic`) approves and merges PRs.
+- CODEOWNERS auto-requests review on every path.
 - Reviewer asks: does this match the CHECKLIST item? Are tests honest?
   Any secrets leaked? Any new deps justified?
 
+## Signed commits
+
+`main` is protected and may require **signed commits**. Set this up once:
+
+```bash
+# Option A — GPG
+gpg --full-generate-key                       # 4096-bit RSA, your GitHub email
+gpg --list-secret-keys --keyid-format=long    # copy the key id
+git config --global user.signingkey <KEYID>
+git config --global commit.gpgsign true
+
+# Option B — SSH (recommended if you already use SSH for git)
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true
+```
+
+Then upload the public key to GitHub under **Settings → SSH and GPG keys**
+(matching the type). Enable **Vigilant mode** under
+**Settings → Code, planning, and automation → Vigilant mode** so all your
+commits show as Verified on github.com. See the
+[GitHub signed-commit docs](https://docs.github.com/en/authentication/managing-commit-signature-verification)
+for the full reference.
+
 ## Security
 
-See `SECURITY.md`. Report vulnerabilities privately — not in issues.
+See `SECURITY.md`. Report vulnerabilities privately via the repo's
+**Security → Report a vulnerability** form (GitHub Security Advisories).
 
 ## Code of conduct
 

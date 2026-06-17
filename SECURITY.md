@@ -25,13 +25,21 @@ Out of scope:
 
 Please do not open a public issue for security problems.
 
-- Email a maintainer: see the GitHub profiles of `@killpathic` or `@yassinefartassi`.
-- Or open a **private** GitHub Security Advisory on this repository
-  (`Security` tab → `Report a vulnerability`).
+- Preferred: open a **private** GitHub Security Advisory on this
+  repository — `Security` tab → `Report a vulnerability`. This goes
+  directly to the maintainer and stays private.
+- Fallback: contact `@killpathic` via the email on the GitHub profile.
 
-Expect an acknowledgement within 7 days. Fixes are coordinated through a
+Expect an acknowledgement within 7 days. Fixes are coordinated on a
 private branch and disclosed once a patched release is tagged.
 
 ## Supported versions
 
-Only `main` is supported. There are no released versions yet.
+| Version  | Supported |
+|----------|-----------|
+| `main`   | yes       |
+| `v0.1.x` | yes       |
+| `< v0.1` | no        |
+
+Patch releases land on `main` and are tagged `v0.1.x`. Older minors are
+not maintained.

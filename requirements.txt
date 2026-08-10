@@ -4,7 +4,7 @@ pydantic==2.10.3
 pydantic-settings==2.7.0
 python-multipart==0.0.31
 httpx==0.28.1
-pypdf==6.13.0
+pypdf==6.15.0
 langdetect==1.0.9
 chromadb==0.5.23
 sentence-transformers==3.3.1
